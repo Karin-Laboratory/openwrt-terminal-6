@@ -246,7 +246,7 @@
     {
       "component": "openwrt-userland",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "8eb14f07d1c99b4e8543be3510beb85b2ed3af33",
+      "git_blob_sha1": "5885365a9a56c0af301c9fbbbc1cfc8deacdd20c",
       "license": "MIT",
       "origin": "independent-original",
       "path": "scripts/setup-public-rc-build-environment.sh",

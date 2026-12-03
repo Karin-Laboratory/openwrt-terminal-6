@@ -27,8 +27,8 @@ printf '%s  %s\n' \
   "${ca_packages[0]}" | sha256sum --check --status || {
     echo 'PUBLIC_RC_CA_BOOTSTRAP_PACKAGE_SHA256_MISMATCH' >&2; exit 1;
   }
-dpkg-deb --extract "${ca_packages[0]}" /tmp/public-rc-ca-bootstrap/root
-root_certificate=/tmp/public-rc-ca-bootstrap/root/usr/share/ca-certificates/mozilla/ISRG_Root_X1.crt
+dpkg-deb --extract "${ca_packages[0]}" /tmp/public-rc-ca-bootstrap/extracted-rootfs
+root_certificate=/tmp/public-rc-ca-bootstrap/extracted-rootfs/usr/share/ca-certificates/mozilla/ISRG_Root_X1.crt
 test -s "$root_certificate"
 printf '%s  %s\n' \
   22b557a27055b33606b6559f37703928d3e4ad79f110b407d04986e1843543d1 \
