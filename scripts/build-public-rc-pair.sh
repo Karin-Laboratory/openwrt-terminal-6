@@ -42,8 +42,13 @@ print(lock["oci_base_image"] + ";apt-snapshot=" + lock["apt_snapshot"])
 PY
 )"
 echo "PUBLIC_RC_BUILD_ENVIRONMENT_SHA256=$build_environment_sha256"
-git clone --quiet --no-checkout --filter=blob:none \
-  https://github.com/openwrt/openwrt.git "$work/openwrt"
+if ! git clone --no-checkout --filter=blob:none \
+    https://github.com/openwrt/openwrt.git "$work/openwrt" \
+    2>"$work/source-clone.stderr"; then
+  echo 'PUBLIC_OPENWRT_SOURCE_CLONE_FAILED' >&2
+  sed -n '1,80p' "$work/source-clone.stderr" >&2
+  exit 1
+fi
 git -C "$work/openwrt" fetch --quiet --depth=1 origin "$pin"
 git -C "$work/openwrt" checkout --quiet --detach "$pin"
 test "$(git -C "$work/openwrt" rev-parse HEAD)" = "$pin"

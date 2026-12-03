@@ -47,15 +47,27 @@ jobs:
           tmp_dir="$RUNNER_TEMP/air6-public-rc-tmp"
           mkdir -m 0700 "$output_dir"
           mkdir -m 0700 "$tmp_dir"
+          docker_args=(
+            --network bridge
+            --read-only
+            --cap-drop ALL
+            --security-opt no-new-privileges
+            --pids-limit 1024
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/workspace,readonly"
+            --mount "type=bind,src=$output_dir,dst=/output"
+            --mount "type=bind,src=$tmp_dir,dst=/tmp"
+          )
+          # Hosted runners can expose outbound proxy settings. Pass them
+          # through only when present so the isolated build container has the
+          # same documented egress path; never print proxy values to logs.
+          for proxy_var in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY \
+                           http_proxy https_proxy all_proxy no_proxy; do
+            if [[ -v "$proxy_var" ]]; then
+              docker_args+=(--env "$proxy_var")
+            fi
+          done
           docker run --rm \
-            --network bridge \
-            --read-only \
-            --cap-drop ALL \
-            --security-opt no-new-privileges \
-            --pids-limit 1024 \
-            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/workspace,readonly" \
-            --mount "type=bind,src=$output_dir,dst=/output" \
-            --mount "type=bind,src=$tmp_dir,dst=/tmp" \
+            "${docker_args[@]}" \
             --env HOME=/tmp/home \
             --env GITHUB_WORKSPACE=/workspace \
             --env GITHUB_OUTPUT=/output/github-output \
