@@ -75,7 +75,12 @@ fi
 # variables. Pin the shallow-checkout revision and epoch before *every* make
 # invocation so kernel.mk cannot replace the epoch with the commit timestamp.
 openwrt_revision="$(TOPDIR="$work/openwrt" bash "$work/openwrt/scripts/getver.sh")"
-test "$openwrt_revision" = "r0-${pin:0:7}"
+expected_openwrt_revision="r1-${pin:0:10}"
+echo "PUBLIC_OPENWRT_SOURCE_REVISION=$openwrt_revision"
+if [[ "$openwrt_revision" != "$expected_openwrt_revision" ]]; then
+  echo "PUBLIC_OPENWRT_REVISION_MISMATCH expected=$expected_openwrt_revision actual=$openwrt_revision" >&2
+  exit 1
+fi
 export REVISION="$openwrt_revision"
 export SOURCE_DATE_EPOCH=0
 echo "PUBLIC_OPENWRT_EFFECTIVE_REVISION=$REVISION"

@@ -38,7 +38,7 @@ def fake_record(build_id="A", runner="runner-a"):
         "build_id": build_id,
         "source_commit": "c" * 40,
         "openwrt_commit": "d" * 40,
-        "openwrt_revision": "r0-5799d2d",
+        "openwrt_revision": "r1-5799d2da76",
         "build_input_sha256": "e" * 64,
         "input_sha256": {name: hashlib.sha256(name.encode()).hexdigest()
                           for name in compare_receipts.INPUT_FILES},
@@ -209,7 +209,7 @@ class PairReceiptTests(unittest.TestCase):
                 source_commit=subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 openwrt_commit="d" * 40,
-                openwrt_revision="r0-5799d2d",
+                openwrt_revision="r1-5799d2da76",
                 build_id="A", runner_name="runner-a",
                 runner_image="ubuntu@sha256:fixed;apt-snapshot=20261201T000000Z",
                 compiler_version="14.2.0", squashfs_version="squashfs 4.6.1",
