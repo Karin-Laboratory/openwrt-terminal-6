@@ -49,8 +49,18 @@ if ! git clone --no-checkout --filter=blob:none \
   sed -n '1,80p' "$work/source-clone.stderr" >&2
   exit 1
 fi
-git -C "$work/openwrt" fetch --quiet --depth=1 origin "$pin"
-git -C "$work/openwrt" checkout --quiet --detach "$pin"
+if ! git -C "$work/openwrt" fetch --depth=1 origin "$pin" \
+    2>"$work/source-fetch.stderr"; then
+  echo 'PUBLIC_OPENWRT_PINNED_FETCH_FAILED' >&2
+  sed -n '1,80p' "$work/source-fetch.stderr" >&2
+  exit 1
+fi
+if ! git -C "$work/openwrt" checkout --detach "$pin" \
+    2>"$work/source-checkout.stderr"; then
+  echo 'PUBLIC_OPENWRT_PINNED_CHECKOUT_FAILED' >&2
+  sed -n '1,80p' "$work/source-checkout.stderr" >&2
+  exit 1
+fi
 test "$(git -C "$work/openwrt" rev-parse HEAD)" = "$pin"
 # OpenWrt's top-level make recalculates SOURCE_DATE_EPOCH from the Git
 # checkout unless both REVISION and SOURCE_DATE_EPOCH arrive as environment
