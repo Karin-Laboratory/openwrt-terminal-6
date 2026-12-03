@@ -186,6 +186,19 @@ class PairReceiptTests(unittest.TestCase):
         self.assertEqual(result["p26_tree_differences"][0]["changed"],
                          ["sha256"])
 
+    def test_p26_tree_mtime_only_drift_is_diagnostic_not_repro_failure(self):
+        a = fake_record("A", "runner-a")
+        b = fake_record("B", "runner-b")
+        b["p26_tree_entries"][-1]["mtime_ns"] = 123456789
+        result = compare_receipts.compare(a, b)
+        self.assertEqual(result["status"],
+                         "INDEPENDENT_UNSIGNED_PAIR_REPRODUCIBILITY_PASS")
+        self.assertNotIn("p26_tree_entries", result["differing_fields"])
+        self.assertEqual(result["p26_tree_difference_count"], 0)
+        self.assertEqual(result["p26_tree_mtime_only_difference_count"], 1)
+        self.assertEqual(result["p26_tree_mtime_only_difference_paths"],
+                         ["etc/example"])
+
     def test_rejects_signed_or_written_receipt(self):
         record = fake_record()
         record["signed"] = True

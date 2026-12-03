@@ -145,6 +145,7 @@ def compare(a: dict, b: dict) -> dict:
     entries_a = {row["path"]: row for row in a["p26_tree_entries"]}
     entries_b = {row["path"]: row for row in b["p26_tree_entries"]}
     tree_diff = []
+    mtime_only_diff = []
     for path in sorted(set(entries_a) | set(entries_b)):
         left, right = entries_a.get(path), entries_b.get(path)
         if left == right:
@@ -154,8 +155,14 @@ def compare(a: dict, b: dict) -> dict:
         elif right is None:
             changed = ["removed"]
         else:
-            changed = [key for key in ("kind", "mode", "uid", "gid", "mtime_ns", "sha256")
+            # pack_p26_rootfs.py invokes mksquashfs with -all-time 0 and
+            # -mkfs-time 0. Source-tree mtimes are retained in receipts for
+            # diagnostics, but are not part of the effective SquashFS input.
+            changed = [key for key in ("kind", "mode", "uid", "gid", "sha256")
                        if left[key] != right[key]]
+            if not changed and left["mtime_ns"] != right["mtime_ns"]:
+                mtime_only_diff.append(path)
+                continue
         tree_diff.append({
             "path": path,
             "changed": changed,
@@ -192,6 +199,8 @@ def compare(a: dict, b: dict) -> dict:
         "differing_fields": differences,
         "p26_tree_difference_count": len(tree_diff),
         "p26_tree_differences": tree_diff,
+        "p26_tree_mtime_only_difference_count": len(mtime_only_diff),
+        "p26_tree_mtime_only_difference_paths": mtime_only_diff,
         "p26_apk_package_difference_count": len(package_diffs),
         "p26_apk_package_differences": package_diffs,
         "p26_apk_scripts_archive_build_a": scripts_a,
