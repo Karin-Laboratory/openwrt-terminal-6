@@ -1,0 +1,46 @@
+name: Public RC isolated pair build runner
+on:
+  workflow_call:
+    inputs:
+      build_id:
+        description: Independent build label (A or B)
+        required: true
+        type: string
+    outputs:
+      receipt_json:
+        description: Small identity-and-digest receipt; no firmware bytes
+        value: ${{ jobs.build.outputs.receipt_json }}
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Independent unsigned pair build ${{ inputs.build_id }}
+    runs-on: ubuntu-24.04
+    # Full native builds have previously taken over two hours. The former
+    # project-specific 60-minute goal is withdrawn; use GitHub's documented
+    # six-hour maximum and report measured runtime instead.
+    timeout-minutes: 360
+    env:
+      SOURCE_DATE_EPOCH: '0'
+      TZ: UTC
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      KBUILD_BUILD_TIMESTAMP: 'Thu Jan  1 00:00:00 UTC 1970'
+      KBUILD_BUILD_USER: openwrt
+      KBUILD_BUILD_HOST: reproducible
+    outputs:
+      receipt_json: ${{ steps.build.outputs.receipt_json }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Build unsigned P25/P26 from a clean runner
+        id: build
+        shell: bash
+        env:
+          AIR6_BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          set -euo pipefail
+          bash scripts/build-public-rc-pair.sh

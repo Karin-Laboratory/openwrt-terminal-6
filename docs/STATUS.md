@@ -31,9 +31,9 @@ Source attribution and evidence boundaries: [PROVENANCE.md](PROVENANCE.md).
 
 ## Actual public ARM64 build and QEMU runtime evidence (2026-11-01)
 
-<!-- source-catalog-inventory: inputs=111; pending=111 -->
+<!-- source-catalog-inventory: inputs=115; pending=115 -->
 
-The source catalog currently has **111 inputs**, all with **rights_review=pending**. The counts are checked against the machine-readable catalog by the host tests; passing those checks does **not** imply rights approval. See [rights review](RIGHTS-REVIEW-20261030.md).
+The source catalog currently has **115 inputs**, all with **rights_review=pending**. The counts are checked against the machine-readable catalog by the host tests; passing those checks does **not** imply rights approval. See [rights review](RIGHTS-REVIEW-20261030.md).
 
 | Run / PR | Observed PASS marker or step | What it establishes | Explicitly **not** proven |
 | --- | --- | --- | --- |

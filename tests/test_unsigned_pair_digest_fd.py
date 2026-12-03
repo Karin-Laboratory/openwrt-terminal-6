@@ -50,7 +50,9 @@ class DigestDescriptorTests(unittest.TestCase):
                 nonlocal calls
                 calls += 1
                 if calls == 2:
-                    path.write_bytes(b"changed!")
+                    # Change size so the mutation is detectable even on
+                    # filesystems that coarsen mtime/ctime within one tick.
+                    path.write_bytes(b"changed input with a different size")
                 return real_fstat(fd)
 
             with mock.patch.object(pair.os, "fstat", side_effect=changed_after_read):

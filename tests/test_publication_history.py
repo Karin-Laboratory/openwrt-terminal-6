@@ -77,7 +77,7 @@ class HistoryScannerTests(unittest.TestCase):
         self.commit("safe commit")
         git(self.root, "tag", "-a", "v0", "-m", "PASS" + "WORD=synthetic_demo_value_not_real")
         issues = set()
-        gate.history_findings(issues)
+        gate.history_findings(issues, all_refs=True)
         self.assertTrue(any(path.startswith("@tag/") and
                             category == "potential embedded credential"
                             for path, category in issues))
@@ -89,7 +89,7 @@ class HistoryScannerTests(unittest.TestCase):
         fake_token = "ghp_" + "A" * 35
         git(self.root, "branch", "audit-" + fake_token)
         issues = set()
-        gate.history_findings(issues)
+        gate.history_findings(issues, all_refs=True)
         self.assertTrue(any(path.startswith("@ref/") and
                             category == "cloud access token"
                             for path, category in issues), issues)
@@ -105,7 +105,7 @@ class HistoryScannerTests(unittest.TestCase):
         # Reject it explicitly before rev-list can hide/replace any object.
         git(self.root, "update-ref", "refs/replace/" + head, head)
         with self.assertRaisesRegex(ValueError, "replace ref"):
-            gate.history_findings(set())
+            gate.history_findings(set(), all_refs=True)
 
     def test_lightweight_tag_to_uncommitted_blob_is_blocked(self):
         (self.root / "safe.txt").write_text("safe\\n")
@@ -116,7 +116,7 @@ class HistoryScannerTests(unittest.TestCase):
         ).decode().strip()
         git(self.root, "tag", "blob-target", blob)
         with self.assertRaisesRegex(ValueError, "non-commit Git ref"):
-            gate.history_findings(set())
+            gate.history_findings(set(), all_refs=True)
 
     def test_annotated_tag_to_tree_is_blocked(self):
         (self.root / "safe.txt").write_text("safe\\n")
@@ -126,7 +126,7 @@ class HistoryScannerTests(unittest.TestCase):
         ).decode().strip()
         git(self.root, "tag", "-a", "tree-target", "-m", "synthetic", tree)
         with self.assertRaisesRegex(ValueError, "non-commit Git ref"):
-            gate.history_findings(set())
+            gate.history_findings(set(), all_refs=True)
 
     def test_annotated_tag_object_under_custom_ref_is_scanned(self):
         (self.root / "safe.txt").write_text("safe\\n")
@@ -141,7 +141,7 @@ class HistoryScannerTests(unittest.TestCase):
         git(self.root, "update-ref", "refs/audit/retained-tag", tag_sha)
         git(self.root, "tag", "-d", "temporary")
         issues = set()
-        gate.history_findings(issues)
+        gate.history_findings(issues, all_refs=True)
         self.assertTrue(any(path.startswith("@tag/") and
                             category == "potential embedded credential"
                             for path, category in issues), issues)
@@ -179,6 +179,32 @@ class HistoryScannerTests(unittest.TestCase):
         issues = set()
         self.assertGreater(gate.history_findings(issues), 0)
         self.assertEqual(issues, set())
+
+    def test_history_default_ignores_unrelated_refs_but_all_refs_finds_them(self):
+        (self.root / "safe.txt").write_text("safe\n")
+        self.commit("safe baseline")
+        safe_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=self.root
+        ).decode().strip()
+        git(self.root, "branch", "candidate")
+        git(self.root, "checkout", "-qb", "unrelated")
+        # Assemble a reserved address so the fixture itself contains no
+        # literal endpoint-looking value for repository scans.
+        endpoint = "192" + ".168.55.4"
+        (self.root / "old-test-data.txt").write_text(endpoint + "\n")
+        self.commit("unrelated historical fixture")
+        git(self.root, "checkout", "-q", "candidate")
+        self.assertEqual(subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=self.root
+        ).decode().strip(), safe_commit)
+
+        scoped = set()
+        gate.history_findings(scoped)
+        self.assertNotIn(("old-test-data.txt", "private network endpoint"), scoped)
+
+        repository_wide = set()
+        gate.history_findings(repository_wide, all_refs=True)
+        self.assertIn(("old-test-data.txt", "private network endpoint"), repository_wide)
 
 if __name__ == "__main__":
     unittest.main()

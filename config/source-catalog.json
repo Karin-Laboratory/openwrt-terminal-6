@@ -175,6 +175,15 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "scripts/build-public-rc-pair.sh",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "4f9cba746725a54380cf08def2fe145dca5bf785",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "scripts/fetch-pinned-openwrt-donor.sh",
       "component": "openwrt-userland",
       "origin": "independent-original",
@@ -458,7 +467,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "f7ef2d25bf599796900585dbcf044fe26779f4c3",
+      "git_blob_sha1": "a65700c86ad953f2961fd357b567e80d6c64b1a6",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -517,11 +526,20 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "tests/test_public_pair_receipts.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "fa8767778786daaa18e63cb194af0afab9e2373c",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "tests/test_publication_gate.py",
       "component": "kernel",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "b76f662a19fee98dea9d728eadc46414c37ee733",
+      "git_blob_sha1": "0dcc6ebea7b638282513c5d7e16b85354ec0031b",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -530,7 +548,7 @@
       "component": "kernel",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "808e75bc1607705a7c297d944d7c8078413e24bf",
+      "git_blob_sha1": "71182832dc5f4ec700523a709e632056dd8c36c6",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -593,7 +611,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "7d97d80b76983b239860c32abf2ba8c0bac0d624",
+      "git_blob_sha1": "77ffd68fc9ae2a32a7356f1de0855d1d3718edf3",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -841,6 +859,24 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "tools/build/compare_public_pair_receipts.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "c389c1fe316df89e2a4a202f716cd3e2d071d419",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
+      "path": "tools/build/create_public_pair_receipt.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "15f7da162d402dc2648f1e78b508e056b5f49e36",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "tools/build/mt6990-target/mt6990.mk",
       "component": "openwrt-userland",
       "origin": "independent-original",
@@ -989,7 +1025,7 @@
       "component": "kernel",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "c3d4c9f35cf4549a8a97c0a48dbb7eb69a501600",
+      "git_blob_sha1": "ef31b4baa6b1b94b8f153c2785121e072a738873",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
