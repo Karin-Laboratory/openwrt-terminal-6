@@ -114,6 +114,16 @@ class PairReceiptTests(unittest.TestCase):
         self.assertIn('compile(p.read_text(encoding="utf-8"), str(p), "exec")', script)
         self.assertNotIn("python3 -m py_compile", script)
 
+    def test_pinned_linux_source_clone_retries_without_changing_identity(self):
+        script = (ROOT / "scripts/manufacture-public-openwrt-p25-from-debian14.sh").read_text()
+        self.assertIn('if src.count(clone_block) != 1:', script)
+        self.assertIn('src = src.replace(clone_block, retry_clone_block)', script)
+        self.assertIn('for attempt in 1 2 3 4 5;', script)
+        self.assertIn('sleep $((attempt * 15))', script)
+        self.assertIn('https://github.com/gregkh/linux.git', script)
+        self.assertIn('https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git', script)
+        self.assertIn("PUBLIC_PAIR_BLOCKED_LINUX_SOURCE_CLONE", script)
+
     def test_build_entry_rejects_private_reference_inputs(self):
         for variable in (
             "SBAT6_P25_BOOT_V2_CONFIG",

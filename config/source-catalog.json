@@ -201,7 +201,7 @@
     {
       "component": "kernel",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "ce812558edaab834836dd26d7190ba56815a180c",
+      "git_blob_sha1": "da9fea375969858d404c5b1effbdb098172ee11f",
       "license": "MIT",
       "origin": "independent-original",
       "path": "scripts/manufacture-public-openwrt-p25-from-debian14.sh",
@@ -552,7 +552,7 @@
     {
       "component": "openwrt-userland",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "cc761a4dc1ec59a601ab2d82b9fbd96eeba113aa",
+      "git_blob_sha1": "528a9da131069796695c5762b5a363dd9106e7ff",
       "license": "MIT",
       "origin": "independent-original",
       "path": "tests/test_public_pair_receipts.py",
