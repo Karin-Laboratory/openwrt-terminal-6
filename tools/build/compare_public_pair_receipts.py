@@ -27,6 +27,8 @@ INPUT_FILES = (
     "tools/build/pack_p26_rootfs.py",
     "tools/build/verify_p26_independent.py",
     "tools/build/verify_unsigned_pair.py",
+    "tools/build/repro_buckets.py",
+    "tools/build/create_public_pair_receipt.py",
 )
 
 
@@ -65,6 +67,32 @@ def decode(value: str, expected_id: str) -> dict:
     for name, value in input_hashes.items():
         if not isinstance(value, str) or not HEX64.fullmatch(value):
             raise ValueError("INPUT_SHA256_VALUE")
+    entries = record.get("p26_tree_entries")
+    if not isinstance(entries, list) or len(entries) > 100_000:
+        raise ValueError("P26_TREE_MANIFEST_SCHEMA")
+    previous = None
+    for row in entries:
+        if not isinstance(row, dict) or set(row) != {
+            "path", "kind", "mode", "uid", "gid", "sha256"
+        }:
+            raise ValueError("P26_TREE_ENTRY_SCHEMA")
+        path = row["path"]
+        if (not isinstance(path, str) or not path or "\n" in path or "\r" in path
+                or path.startswith("/") or ".." in path.split("/")
+                or (previous is not None and previous >= path)):
+            raise ValueError("P26_TREE_PATH_ORDER")
+        previous = path
+        if row["kind"] not in {"file", "directory", "symlink"}:
+            raise ValueError("P26_TREE_KIND")
+        if any(type(row[field]) is not int or row[field] < 0
+               for field in ("mode", "uid", "gid")):
+            raise ValueError("P26_TREE_METADATA")
+        digest = row["sha256"]
+        if row["kind"] == "directory":
+            if digest is not None:
+                raise ValueError("P26_TREE_DIRECTORY_DIGEST")
+        elif not isinstance(digest, str) or not HEX64.fullmatch(digest):
+            raise ValueError("P26_TREE_ENTRY_DIGEST")
     input_identity = {
         "schema": 1,
         "source_commit": record["source_commit"],
@@ -90,6 +118,28 @@ def compare(a: dict, b: dict) -> dict:
         differences.append("runner_name_not_independent")
     if a.get("build_id") != "A" or b.get("build_id") != "B":
         differences.append("build_id_order")
+    entries_a = {row["path"]: row for row in a["p26_tree_entries"]}
+    entries_b = {row["path"]: row for row in b["p26_tree_entries"]}
+    tree_diff = []
+    for path in sorted(set(entries_a) | set(entries_b)):
+        left, right = entries_a.get(path), entries_b.get(path)
+        if left == right:
+            continue
+        if left is None:
+            changed = ["added"]
+        elif right is None:
+            changed = ["removed"]
+        else:
+            changed = [key for key in ("kind", "mode", "uid", "gid", "sha256")
+                       if left[key] != right[key]]
+        tree_diff.append({
+            "path": path,
+            "changed": changed,
+            "build_a": left,
+            "build_b": right,
+        })
+    if tree_diff:
+        differences.append("p26_tree_entries")
     return {
         "schema": 1,
         "status": "INDEPENDENT_UNSIGNED_PAIR_REPRODUCIBILITY_PASS" if not differences
@@ -102,6 +152,8 @@ def compare(a: dict, b: dict) -> dict:
         "p26_sha256": a["p26_sha256"],
         "build_input_sha256": a["build_input_sha256"],
         "differing_fields": differences,
+        "p26_tree_difference_count": len(tree_diff),
+        "p26_tree_differences": tree_diff,
         "artifact_uploaded": False,
         "signed": False,
         "device_writes": False,

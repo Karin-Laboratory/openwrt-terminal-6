@@ -54,6 +54,14 @@ def fake_record(build_id="A", runner="runner-a"):
         "initramfs_object_sha256": digests["initramfs_object_sha256"],
         "kernel_image_sha256": digests["kernel_image_sha256"],
         "p26_independent_receipt_sha256": digests["p26_independent_receipt_sha256"],
+        "p26_tree_entries": [
+            {"path": ".", "kind": "directory", "mode": 0o755,
+             "uid": 0, "gid": 0, "sha256": None},
+            {"path": "etc", "kind": "directory", "mode": 0o755,
+             "uid": 0, "gid": 0, "sha256": None},
+            {"path": "etc/example", "kind": "file", "mode": 0o644,
+             "uid": 0, "gid": 0, "sha256": "4" * 64},
+        ],
         "signed": False,
         "device_writes": False,
         "public_binary": False,
@@ -131,6 +139,18 @@ class PairReceiptTests(unittest.TestCase):
                                           fake_record("B", "same"))
         self.assertIn("runner_name_not_independent", result["differing_fields"])
 
+    def test_content_difference_reports_exact_public_rootfs_path(self):
+        a = fake_record("A", "runner-a")
+        b = fake_record("B", "runner-b")
+        b["p26_tree_entries"][-1]["sha256"] = "5" * 64
+        result = compare_receipts.compare(a, b)
+        self.assertIn("p26_tree_entries", result["differing_fields"])
+        self.assertEqual(result["p26_tree_difference_count"], 1)
+        self.assertEqual(result["p26_tree_differences"][0]["path"],
+                         "etc/example")
+        self.assertEqual(result["p26_tree_differences"][0]["changed"],
+                         ["sha256"])
+
     def test_rejects_signed_or_written_receipt(self):
         record = fake_record()
         record["signed"] = True
@@ -164,8 +184,14 @@ class PairReceiptTests(unittest.TestCase):
             pair["p26_sha256"] = create_receipt.sha256(p26)
             pair_path = root / "pair.json"
             pair_path.write_text(json.dumps(pair), encoding="utf-8")
+            tree_path = root / "tree.json"
+            tree_path.write_text(json.dumps([
+                {"path": ".", "kind": "directory", "mode": 0o755,
+                 "uid": 0, "gid": 0, "sha256": None}
+            ]), encoding="utf-8")
             args = argparse.Namespace(
-                pair_receipt=str(pair_path), p25=str(p25), p26=str(p26),
+                pair_receipt=str(pair_path), p26_tree_manifest=str(tree_path),
+                p25=str(p25), p26=str(p26),
                 source_commit=subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 openwrt_commit="d" * 40,

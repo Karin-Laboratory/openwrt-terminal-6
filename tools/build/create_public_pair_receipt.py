@@ -77,8 +77,38 @@ def create(args) -> dict:
         "tools/build/pack_p26_rootfs.py",
         "tools/build/verify_p26_independent.py",
         "tools/build/verify_unsigned_pair.py",
+        "tools/build/repro_buckets.py",
+        "tools/build/create_public_pair_receipt.py",
     )
     input_files = {name: sha256(root / name) for name in tracked_inputs}
+    tree_manifest_path = Path(args.p26_tree_manifest)
+    tree_entries = json.loads(tree_manifest_path.read_text(encoding="utf-8"))
+    fail(isinstance(tree_entries, list) and len(tree_entries) <= 100_000,
+         "P26_TREE_MANIFEST_SCHEMA")
+    previous = None
+    for row in tree_entries:
+        fail(isinstance(row, dict) and set(row) ==
+             {"path", "kind", "mode", "uid", "gid", "sha256"},
+             "P26_TREE_ENTRY_SCHEMA")
+        path = row["path"]
+        fail(isinstance(path, str) and path and "\n" not in path
+             and "\r" not in path and not path.startswith("/")
+             and ".." not in Path(path).parts,
+             "P26_TREE_PATH")
+        fail(previous is None or previous < path, "P26_TREE_ORDER")
+        previous = path
+        fail(row["kind"] in {"file", "directory", "symlink"},
+             "P26_TREE_KIND")
+        for field in ("mode", "uid", "gid"):
+            fail(type(row[field]) is int and row[field] >= 0,
+                 "P26_TREE_" + field.upper())
+        digest = row["sha256"]
+        if row["kind"] == "directory":
+            fail(digest is None, "P26_TREE_DIRECTORY_DIGEST")
+        else:
+            fail(isinstance(digest, str)
+                 and re.fullmatch(r"[0-9a-f]{64}", digest) is not None,
+                 "P26_TREE_ENTRY_DIGEST")
     input_identity = {
         "schema": 1,
         "source_commit": args.source_commit,
@@ -108,6 +138,7 @@ def create(args) -> dict:
         "p25_bytes": P25_BYTES,
         "p26_bytes": P26_BYTES,
         "pair_receipt_sha256": sha256(pair_path),
+        "p26_tree_entries": tree_entries,
         **hashes,
         "signed": False,
         "device_writes": False,
@@ -119,6 +150,7 @@ def create(args) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pair-receipt", required=True)
+    parser.add_argument("--p26-tree-manifest", required=True)
     parser.add_argument("--p25", required=True)
     parser.add_argument("--p26", required=True)
     parser.add_argument("--source-commit", required=True)

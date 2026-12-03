@@ -326,7 +326,8 @@ print("PUBLIC_P26_PREPACK_TREE_WITH_MTIME_SHA256=" + with_times.hexdigest())
 PY
 # Deterministic path-hash buckets locate content drift without logging paths.
 # Run under the same fakeroot state as the aggregate pre-pack check.
-fakeroot -i "$work/p26-fakeroot.state" -- python3 "$GITHUB_WORKSPACE/tools/build/repro_buckets.py" "$rootfs"
+fakeroot -i "$work/p26-fakeroot.state" -- python3 "$GITHUB_WORKSPACE/tools/build/repro_buckets.py" \
+  "$rootfs" --manifest-output "$work/p26-tree-manifest.json"
 # Produce an ephemeral real p26 from THIS job's actual package/install
 # root, then independently read back its full 128 MiB and filesystem.
 # No Actions artifact, cache, release, signing, or device interaction.
@@ -902,6 +903,7 @@ p26="$work/private-p26/packed/rootfs_a.p26"
 build_receipt="$work/independent-build-receipt.json"
 python3 "$GITHUB_WORKSPACE/tools/build/create_public_pair_receipt.py" \
   --pair-receipt "$pair_receipt" \
+  --p26-tree-manifest "$work/p26-tree-manifest.json" \
   --p25 "$p25" --p26 "$p26" \
   --source-commit "$GITHUB_SHA" --openwrt-commit "$pin" \
   --build-id "$AIR6_BUILD_ID" --runner-name "$runner_identity" \

@@ -179,7 +179,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "4f9cba746725a54380cf08def2fe145dca5bf785",
+      "git_blob_sha1": "cafb3f3c249263b46feb8d8db9122890cd6196d6",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -530,7 +530,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "fa8767778786daaa18e63cb194af0afab9e2373c",
+      "git_blob_sha1": "f7f905e1bac69384de886950964c07866af1cdd8",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -863,7 +863,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "c389c1fe316df89e2a4a202f716cd3e2d071d419",
+      "git_blob_sha1": "64076493822550fee15d0e738a962d0cf2e5d216",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -872,7 +872,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "15f7da162d402dc2648f1e78b508e056b5f49e36",
+      "git_blob_sha1": "1082592513a9a9f4fa3de56941c6ede270704831",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -908,7 +908,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "6b0a07202d58413885f424d0ae498c6b95eb782b",
+      "git_blob_sha1": "c6816a010d42515b4f0a0b0d75fd095daebf1af8",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
