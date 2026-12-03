@@ -13,9 +13,11 @@ export DEBIAN_FRONTEND=noninteractive
 # root certificate from Ubuntu's signed apt index over HTTP. The Release
 # signature authenticates Packages; the fixed .deb hash and extracted root
 # hash below then pin the exact bootstrap bytes before using HTTPS.
-apt-get update
+# The immutable snapshot service can transiently return CDN 5xx responses.
+# Retry transport failures without changing the pinned origin or package bytes.
+apt-get -o Acquire::Retries=5 update
 mkdir -p /tmp/public-rc-ca-bootstrap
-(cd /tmp/public-rc-ca-bootstrap && apt-get download ca-certificates=20240203)
+(cd /tmp/public-rc-ca-bootstrap && apt-get -o Acquire::Retries=5 download ca-certificates=20240203)
 mapfile -t ca_packages < <(find /tmp/public-rc-ca-bootstrap -maxdepth 1 \
   -type f -name 'ca-certificates_20240203_all.deb' -print)
 if [[ ${#ca_packages[@]} -ne 1 ]]; then
@@ -43,7 +45,7 @@ deb $snapshot noble main universe restricted multiverse
 deb $snapshot noble-updates main universe restricted multiverse
 deb $snapshot noble-security main universe restricted multiverse
 EOF
-apt-get -o Acquire::Check-Valid-Until=false update
+apt-get -o Acquire::Retries=5 -o Acquire::Check-Valid-Until=false update
 
 verify_inrelease() {
   local suite="$1" expected="$2" actual
@@ -66,7 +68,7 @@ echo 'PUBLIC_RC_SIGNED_APT_SNAPSHOT_METADATA_HASHES_PASS'
 
 # Install Python from the already hash-verified snapshot; only now parse the
 # machine-readable lock and compare it to the bootstrap/snapshot constants.
-apt-get install -y --no-install-recommends python3
+apt-get -o Acquire::Retries=5 install -y --no-install-recommends python3
 python3 - "$lock" <<'PY'
 import json
 from pathlib import Path
@@ -98,7 +100,7 @@ for name in json.loads(Path(sys.argv[1]).read_text())["build_packages"]:
     print(name)
 PY
 )
-apt-get install -y --no-install-recommends ca-certificates curl git "${packages[@]}"
+apt-get -o Acquire::Retries=5 install -y --no-install-recommends ca-certificates curl git "${packages[@]}"
 rm -rf /var/lib/apt/lists/*
 
 if getent passwd 1001 >/dev/null || getent group 1001 >/dev/null; then

@@ -16,6 +16,11 @@ spec.loader.exec_module(fingerprint_module)
 
 
 class PublicRcBuildEnvironmentTests(unittest.TestCase):
+    def test_snapshot_bootstrap_retries_transient_fetch_failures(self):
+        script = (ROOT / "scripts/setup-public-rc-build-environment.sh").read_text()
+        self.assertGreaterEqual(script.count("Acquire::Retries=5"), 5)
+        self.assertIn("immutable snapshot service can transiently return CDN 5xx", script)
+
     def test_locked_environment_fingerprint_is_stable(self):
         lock = ROOT / "config/public-rc-build-environment.json"
         first = fingerprint_module.fingerprint(lock)
