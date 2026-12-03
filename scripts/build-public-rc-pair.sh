@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+trap 'rc=$?; printf "PUBLIC_PAIR_ERROR line=%s status=%s command=%q\\n" "$LINENO" "$rc" "$BASH_COMMAND" >&2' ERR
 # This entry point is the public-source reproducibility path only. Refuse
 # legacy owner/reference inputs instead of accidentally switching into the
 # private-reference branch below.
@@ -49,19 +50,26 @@ if ! git clone --no-checkout --filter=blob:none \
   sed -n '1,80p' "$work/source-clone.stderr" >&2
   exit 1
 fi
+echo 'PUBLIC_OPENWRT_SOURCE_CLONE_PASS'
 if ! git -C "$work/openwrt" fetch --depth=1 origin "$pin" \
     2>"$work/source-fetch.stderr"; then
   echo 'PUBLIC_OPENWRT_PINNED_FETCH_FAILED' >&2
   sed -n '1,80p' "$work/source-fetch.stderr" >&2
   exit 1
 fi
+echo 'PUBLIC_OPENWRT_PINNED_FETCH_PASS'
 if ! git -C "$work/openwrt" checkout --detach "$pin" \
     2>"$work/source-checkout.stderr"; then
   echo 'PUBLIC_OPENWRT_PINNED_CHECKOUT_FAILED' >&2
   sed -n '1,80p' "$work/source-checkout.stderr" >&2
   exit 1
 fi
-test "$(git -C "$work/openwrt" rev-parse HEAD)" = "$pin"
+echo 'PUBLIC_OPENWRT_PINNED_CHECKOUT_PASS'
+checked_out_pin="$(git -C "$work/openwrt" rev-parse HEAD)"
+if [[ "$checked_out_pin" != "$pin" ]]; then
+  echo "PUBLIC_OPENWRT_CHECKOUT_IDENTITY_MISMATCH expected=$pin actual=$checked_out_pin" >&2
+  exit 1
+fi
 # OpenWrt's top-level make recalculates SOURCE_DATE_EPOCH from the Git
 # checkout unless both REVISION and SOURCE_DATE_EPOCH arrive as environment
 # variables. Pin the shallow-checkout revision and epoch before *every* make
