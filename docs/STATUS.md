@@ -5,6 +5,10 @@
 
 Hardware research snapshot: 2026-10-27; public source/CI evidence updated: **2026-11-01**. This repository still does **not** provide an installable Air6 device firmware or a fully validated OpenWrt device target.
 
+## Independent public RC build determinism follow-up (2026-12-03)
+
+The latest independent build pair completed both native builds but the comparator found byte differences. Investigation localized the P26 content drift to the generated local APK public key and its installed-package metadata/scripts archive, while the two GitHub-hosted jobs also ran different mutable runner-image revisions. The RC build now pins an Ubuntu OCI digest and a dated, signature-verified Ubuntu package snapshot, records the effective installed-package inventory hash, fixes OpenWrt's effective revision/epoch environment, and omits the unused generated APK trust key for this unsigned build. The next A/B workflow run is the acceptance gate; these changes are **not yet a reproducibility PASS** until that comparator succeeds. The workflow remains ephemeral: no image artifact, signing, device write, or firmware distribution. The source rights catalog remains pending and does not imply redistribution clearance.
+
 | Component | Observed in historical experiments | Available here | Remaining work |
 | --- | --- | --- | --- |
 | A/B boot control | Development-device slot selection reported | Strict, read-only, synthetic metadata observation model (no device IO) | LK retry/fallback conditions and independently proven rescue |
@@ -31,9 +35,9 @@ Source attribution and evidence boundaries: [PROVENANCE.md](PROVENANCE.md).
 
 ## Actual public ARM64 build and QEMU runtime evidence (2026-11-01)
 
-<!-- source-catalog-inventory: inputs=115; pending=115 -->
+<!-- source-catalog-inventory: inputs=121; pending=121 -->
 
-The source catalog currently has **115 inputs**, all with **rights_review=pending**. The counts are checked against the machine-readable catalog by the host tests; passing those checks does **not** imply rights approval. See [rights review](RIGHTS-REVIEW-20261030.md).
+The source catalog currently has **121 inputs**, all with **rights_review=pending**. The counts are checked against the machine-readable catalog by the host tests; passing those checks does **not** imply rights approval. See [rights review](RIGHTS-REVIEW-20261030.md).
 
 | Run / PR | Observed PASS marker or step | What it establishes | Explicitly **not** proven |
 | --- | --- | --- | --- |

@@ -45,6 +45,7 @@ def tree_entries(root: Path):
                 'mode': stat.S_IMODE(info.st_mode),
                 'uid': info.st_uid,
                 'gid': info.st_gid,
+                'mtime_ns': info.st_mtime_ns,
                 'sha256': payload_hash,
             })
     rows.sort(key=lambda row: row['path'])

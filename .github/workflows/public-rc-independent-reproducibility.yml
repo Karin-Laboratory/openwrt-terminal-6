@@ -7,9 +7,12 @@ on:
       - '.github/workflows/mt6990-native-subtarget.yml'
       - 'config/**'
       - 'board/**'
+      - 'docker/**'
       - 'patches/**'
       - 'scripts/build-public-rc-pair.sh'
+      - 'scripts/setup-public-rc-build-environment.sh'
       - 'scripts/manufacture-public-openwrt-p25-from-debian14.sh'
+      - 'tests/test_public_*.py'
       - 'tools/boot/**'
       - 'tools/build/**'
   workflow_dispatch:

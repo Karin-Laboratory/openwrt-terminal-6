@@ -28,11 +28,44 @@ if ! mkdir -- "$work"; then
   exit 1
 fi
 trap 'rm -rf -- "$work"' EXIT
+environment_json="$work/build-environment.json"
+build_environment_sha256="$(python3 tools/build/fingerprint_public_rc_environment.py \
+  --lock config/public-rc-build-environment.json \
+  --output "$environment_json")"
+[[ "$build_environment_sha256" =~ ^[0-9a-f]{64}$ ]]
+export AIR6_BUILD_ENV_SHA256="$build_environment_sha256"
+runner_image="$(python3 - config/public-rc-build-environment.json <<'PY'
+import json
+import sys
+lock = json.load(open(sys.argv[1], encoding="utf-8"))
+print(lock["oci_base_image"] + ";apt-snapshot=" + lock["apt_snapshot"])
+PY
+)"
+echo "PUBLIC_RC_BUILD_ENVIRONMENT_SHA256=$build_environment_sha256"
 git clone --quiet --no-checkout --filter=blob:none \
   https://github.com/openwrt/openwrt.git "$work/openwrt"
 git -C "$work/openwrt" fetch --quiet --depth=1 origin "$pin"
 git -C "$work/openwrt" checkout --quiet --detach "$pin"
 test "$(git -C "$work/openwrt" rev-parse HEAD)" = "$pin"
+# OpenWrt's top-level make recalculates SOURCE_DATE_EPOCH from the Git
+# checkout unless both REVISION and SOURCE_DATE_EPOCH arrive as environment
+# variables. Pin the shallow-checkout revision and epoch before *every* make
+# invocation so kernel.mk cannot replace the epoch with the commit timestamp.
+openwrt_revision="$(TOPDIR="$work/openwrt" bash "$work/openwrt/scripts/getver.sh")"
+test "$openwrt_revision" = "r0-${pin:0:7}"
+export REVISION="$openwrt_revision"
+export SOURCE_DATE_EPOCH=0
+echo "PUBLIC_OPENWRT_EFFECTIVE_REVISION=$REVISION"
+echo "PUBLIC_OPENWRT_EFFECTIVE_SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+# This public RC disables all package signing. OpenWrt's default base-files
+# recipe nevertheless embeds an ephemeral random local APK key in unsigned
+# builds. Apply the narrow source patch that omits it unless signed packages
+# are enabled; never substitute a deterministic signing key or private key.
+git -C "$work/openwrt" apply --check \
+  "$GITHUB_WORKSPACE/patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch"
+git -C "$work/openwrt" apply \
+  "$GITHUB_WORKSPACE/patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch"
+echo 'PUBLIC_RC_UNSIGNED_APK_KEY_PATCH_APPLIED'
 python3 tools/build/stage_mt6990_subtarget.py \
   --tree "$work/openwrt" --report "$work/staging-report.json"
 cat > "$work/openwrt/.config" <<'EOF'
@@ -103,6 +136,10 @@ echo 'NONINSTALLABLE_PACKAGES_ONLY_NO_DEVICE_PROFILE_NO_SIGNING'
 # Do NOT run target/install, build a Device profile or sign an index.
 if grep -q '^CONFIG_SIGNED_PACKAGES=y$' "$work/openwrt/.config"; then
   echo 'Package signing unexpectedly enabled' >&2
+  exit 1
+fi
+if grep -q '^CONFIG_SIGN_EACH_PACKAGE=y$' "$work/openwrt/.config"; then
+  echo 'Per-package signing unexpectedly enabled' >&2
   exit 1
 fi
 make -C "$work/openwrt" -j2 \
@@ -351,6 +388,13 @@ fakeroot -i "$work/p26-fakeroot.state" -- python3 "$GITHUB_WORKSPACE/tools/build
   --source-receipt "$work/p26-source-receipt.json" \
   --output "$work/private-p26/packed"
 test "$(stat -c %s "$work/private-p26/packed/rootfs_a.p26")" -eq 134217728
+if test -e "$rootfs/etc/apk/keys/public-key.pem"; then
+  echo 'Unsigned P26 unexpectedly contains generated local APK trust key' >&2
+  exit 1
+fi
+python3 "$GITHUB_WORKSPACE/tools/build/public_p26_diagnostics.py" \
+  "$rootfs" --output "$work/p26-diagnostics.json"
+echo 'PUBLIC_P26_REPRO_DIAGNOSTICS_READY'
 fakeroot -i "$work/p26-fakeroot.state" -- python3 "$GITHUB_WORKSPACE/tools/build/verify_p26_independent.py" \
   --rootfs "$rootfs" \
   --p26 "$work/private-p26/packed/rootfs_a.p26" \
@@ -658,68 +702,53 @@ echo 'PUBLIC_MT6990_SAME_KERNEL_EMBEDDED_PROCD_PID1_IMAGE_BUILD_PASS'
 # Boot this exact native OpenWrt Image (with its real procd rootfs)
 # under QEMU virt. No Air6 DTB is passed: virt uses QEMU-generated
 # DT and PL011 console. Require real PID1, netifd and bridge runtime.
-# Isolate execution in an unprivileged container on GitHub-hosted CI.
+# Execute QEMU inside the already locked, unprivileged build container.
+# The guest has no network device; the container has no capabilities,
+# no-new-privileges, a read-only rootfs and a bounded process count.
 for option in SERIAL_AMBA_PL011 SERIAL_AMBA_PL011_CONSOLE \
               DEVTMPFS PROC_FS SYSFS BINFMT_ELF; do
-  grep -qx "CONFIG_$option=y" "$kernel/.config" || {
-    echo "QEMU virt guest requires CONFIG_$option=y" >&2
+  grep -qx "CONFIG_${option}=y" "$kernel/.config" || {
+    echo "QEMU virt guest requires CONFIG_${option}=y" >&2
     exit 1
   }
 done
-command -v docker >/dev/null
-cat > "$work/Dockerfile.native-qemu" <<'EOF'
-FROM ubuntu@sha256:80dd3c3b9c6cecb9f1667e9290b3bc61b78c2678c02cbdae5f0fea92cc6734ab
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qemu-system-arm bash coreutils grep && rm -rf /var/lib/apt/lists/*
-USER 1001:1001
-EOF
-docker build --pull --file "$work/Dockerfile.native-qemu" \
-  --tag sbat6-native-procd-qemu:ci "$work"
-docker run --rm --network none --read-only \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 2g --cpus 2 \
-  --tmpfs /tmp:rw,nosuid,nodev,size=64m \
-  --user 1001:1001 \
-  --mount "type=bind,src=$kernel/arch/arm64/boot/Image,dst=/Image,readonly" \
-  sbat6-native-procd-qemu:ci bash -c '
-    set -euo pipefail
-    status=0
-    timeout --signal=TERM --kill-after=5s 120s qemu-system-aarch64 \
-      -machine virt -cpu cortex-a57 -accel tcg -m 1024 -smp 2 \
-      -display none -serial stdio -monitor none -nic none -no-reboot \
-      -kernel /Image -append "console=ttyAMA0 loglevel=7 panic=1 init=/init sbat6.qemu_bridge_smoke=1" \
-      >/tmp/native-procd-boot.log 2>&1 || status=$?
-    tail -n 120 /tmp/native-procd-boot.log
-    if [[ "$status" -ne 0 && "$status" -ne 124 ]]; then
-      echo "NATIVE_QEMU_PROCD_BOOT_FAIL: QEMU exit $status" >&2
-      exit 1
-    fi
-    if grep -Eq "Kernel panic|Failed to execute /init" /tmp/native-procd-boot.log; then
-      echo "NATIVE_QEMU_PROCD_BOOT_FAIL: kernel could not start PID1" >&2
-      exit 1
-    fi
-    grep -Fq "Run /init as init process" /tmp/native-procd-boot.log || {
-      echo "NATIVE_QEMU_PROCD_BOOT_FAIL: kernel PID1 handoff missing" >&2
-      exit 1
-    }
-    grep -Eq "procd: - (early|init) -" /tmp/native-procd-boot.log || {
-      echo "NATIVE_QEMU_PROCD_BOOT_FAIL: procd runtime evidence missing" >&2
-      exit 1
-    }
-    echo PUBLIC_MT6990_NATIVE_SAME_IMAGE_QEMU_PROCD_PID1_BOOT_PASS
-    # Do not mistake a kernel/procd boot for an operational AP
-    # userspace. These are emitted only by the real guest service
-    # script after procd/ubus registration and netifd-created bridge.
-    for marker in SBAT6_PROCD_NETIFD_REGISTERED \
-                  SBAT6_NETIFD_PROCESS_STABLE_RUNTIME_PASS \
-                  SBAT6_NETIFD_EMPTY_BRIDGE_RUNTIME_PASS; do
-      grep -Fq "$marker" /tmp/native-procd-boot.log || {
-        echo "NATIVE_QEMU_NETIFD_BRIDGE_FAIL: missing $marker" >&2
-        exit 1
-      }
-    done
-    echo PUBLIC_MT6990_NATIVE_SAME_IMAGE_QEMU_NETIFD_BRIDGE_RUNTIME_PASS
-    echo "LIMIT: QEMU virt empty bridge only; no NIC, Air6 DTB, Ethernet traffic, radio or hardware proof"
-  '
+command -v qemu-system-aarch64 >/dev/null
+status=0
+timeout --signal=TERM --kill-after=5s 120s qemu-system-aarch64 \
+  -machine virt -cpu cortex-a57 -accel tcg -m 1024 -smp 2 \
+  -display none -serial stdio -monitor none -nic none -no-reboot \
+  -kernel "$kernel/arch/arm64/boot/Image" \
+  -append "console=ttyAMA0 loglevel=7 panic=1 init=/init sbat6.qemu_bridge_smoke=1" \
+  >"$work/native-procd-boot.log" 2>&1 || status=$?
+tail -n 120 "$work/native-procd-boot.log"
+if [[ "$status" -ne 0 && "$status" -ne 124 ]]; then
+  echo "NATIVE_QEMU_PROCD_BOOT_FAIL: QEMU exit $status" >&2
+  exit 1
+fi
+if grep -Eq "Kernel panic|Failed to execute /init" "$work/native-procd-boot.log"; then
+  echo "NATIVE_QEMU_PROCD_BOOT_FAIL: kernel could not start PID1" >&2
+  exit 1
+fi
+grep -Fq "Run /init as init process" "$work/native-procd-boot.log" || {
+  echo "NATIVE_QEMU_PROCD_BOOT_FAIL: kernel PID1 handoff missing" >&2
+  exit 1
+}
+grep -Eq "procd: - (early|init) -" "$work/native-procd-boot.log" || {
+  echo "NATIVE_QEMU_PROCD_BOOT_FAIL: procd runtime evidence missing" >&2
+  exit 1
+}
+echo PUBLIC_MT6990_NATIVE_SAME_IMAGE_QEMU_PROCD_PID1_BOOT_PASS
+# Do not mistake a kernel/procd boot for an operational AP userspace.
+for marker in SBAT6_PROCD_NETIFD_REGISTERED \
+              SBAT6_NETIFD_PROCESS_STABLE_RUNTIME_PASS \
+              SBAT6_NETIFD_EMPTY_BRIDGE_RUNTIME_PASS; do
+  grep -Fq "$marker" "$work/native-procd-boot.log" || {
+    echo "NATIVE_QEMU_NETIFD_BRIDGE_FAIL: missing $marker" >&2
+    exit 1
+  }
+done
+echo PUBLIC_MT6990_NATIVE_SAME_IMAGE_QEMU_NETIFD_BRIDGE_RUNTIME_PASS
+echo "LIMIT: QEMU virt empty bridge only; no NIC, Air6 DTB, Ethernet traffic, radio or hardware proof"
 echo 'LIMIT: QEMU virt cannot establish Air6 bootloader/DTB/AP compatibility'
 echo 'LIMIT: native procd QEMU virt boot only; Air6 device boot not tested'
 echo 'LIMIT: no device boot, signing, installable image, private material or rights approval'
@@ -887,13 +916,10 @@ fi
 echo 'LIMIT: Air6 bootloader acceptance and hardware cold boot NOT verified'
 
 : "${AIR6_BUILD_ID:?A or B build identity is required}"
-: "${ImageOS:?GitHub-hosted runner ImageOS identity is required}"
-: "${ImageVersion:?GitHub-hosted runner ImageVersion identity is required}"
-runner_image="${ImageOS}:${ImageVersion}"
 runner_host="$(hostname)"
 test -n "$runner_host"
 runner_host_hash="$(printf '%s' "$runner_host" | sha256sum | cut -c1-16)"
-runner_identity="${RUNNER_NAME}:host-${runner_host_hash}"
+runner_identity="${RUNNER_NAME}:container-host-${runner_host_hash}"
 squashfs_version="$(mksquashfs -version 2>&1 | head -n 1)"
 compiler_version="$("$compiler" -dumpfullversion)"
 pair_dir="$work/public-source-61863-p25/unsigned-pair"
@@ -908,6 +934,7 @@ python3 "$GITHUB_WORKSPACE/tools/build/create_public_pair_receipt.py" \
   --source-commit "$GITHUB_SHA" --openwrt-commit "$pin" \
   --build-id "$AIR6_BUILD_ID" --runner-name "$runner_identity" \
   --runner-image "$runner_image" --compiler-version "$compiler_version" \
+  --openwrt-revision "$REVISION" --p26-diagnostics "$work/p26-diagnostics.json" \
   --squashfs-version "$squashfs_version" \
   --repo-root "$GITHUB_WORKSPACE" > "$build_receipt"
 receipt_json="$(cat "$build_receipt")"

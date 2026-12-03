@@ -12,8 +12,10 @@ P25_BYTES = 33_554_432
 P26_BYTES = 134_217_728
 HEX64 = re.compile(r"[0-9a-f]{64}")
 COMPARE_FIELDS = (
-    "source_commit", "openwrt_commit", "build_input_sha256", "input_sha256",
-    "runner_image", "compiler_version", "squashfs_version",
+    "source_commit", "openwrt_commit", "openwrt_revision",
+    "build_input_sha256", "input_sha256",
+    "runner_image", "build_environment_sha256",
+    "compiler_version", "squashfs_version",
     "p25_bytes", "p26_bytes", "p25_sha256", "p26_sha256",
     "p25_config_sha256", "bound_initramfs_sha256",
     "initramfs_object_sha256", "kernel_image_sha256",
@@ -21,6 +23,10 @@ COMPARE_FIELDS = (
 )
 INPUT_FILES = (
     "config/source-catalog.json", "config/feeds.lock",
+    "config/public-rc-build-environment.json",
+    ".github/workflows/public-rc-pair-build-runner.yml",
+    "docker/public-rc-build/Dockerfile",
+    "scripts/setup-public-rc-build-environment.sh",
     "scripts/build-public-rc-pair.sh",
     "scripts/manufacture-public-openwrt-p25-from-debian14.sh",
     "tools/boot/pack_p25_unsigned_v2.py",
@@ -28,7 +34,10 @@ INPUT_FILES = (
     "tools/build/verify_p26_independent.py",
     "tools/build/verify_unsigned_pair.py",
     "tools/build/repro_buckets.py",
+    "tools/build/public_p26_diagnostics.py",
+    "tools/build/fingerprint_public_rc_environment.py",
     "tools/build/create_public_pair_receipt.py",
+    "patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch",
 )
 
 
@@ -57,10 +66,16 @@ def decode(value: str, expected_id: str) -> dict:
         value = record.get(field)
         if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
             raise ValueError("IDENTITY_" + field.upper())
+    if (not isinstance(record.get("openwrt_revision"), str)
+            or not re.fullmatch(r"[A-Za-z0-9.+_-]{1,64}", record["openwrt_revision"])):
+        raise ValueError("IDENTITY_OPENWRT_REVISION")
     for field in ("runner_name", "runner_image", "compiler_version", "squashfs_version"):
         value = record.get(field)
         if not isinstance(value, str) or not value or "\n" in value or "\r" in value:
             raise ValueError("IDENTITY_" + field.upper())
+    if not isinstance(record.get("build_environment_sha256"), str) \
+            or not HEX64.fullmatch(record["build_environment_sha256"]):
+        raise ValueError("IDENTITY_BUILD_ENVIRONMENT_SHA256")
     input_hashes = record.get("input_sha256")
     if not isinstance(input_hashes, dict) or set(input_hashes) != set(INPUT_FILES):
         raise ValueError("INPUT_SHA256_SCHEMA")
@@ -73,7 +88,7 @@ def decode(value: str, expected_id: str) -> dict:
     previous = None
     for row in entries:
         if not isinstance(row, dict) or set(row) != {
-            "path", "kind", "mode", "uid", "gid", "sha256"
+            "path", "kind", "mode", "uid", "gid", "mtime_ns", "sha256"
         }:
             raise ValueError("P26_TREE_ENTRY_SCHEMA")
         path = row["path"]
@@ -85,7 +100,7 @@ def decode(value: str, expected_id: str) -> dict:
         if row["kind"] not in {"file", "directory", "symlink"}:
             raise ValueError("P26_TREE_KIND")
         if any(type(row[field]) is not int or row[field] < 0
-               for field in ("mode", "uid", "gid")):
+               for field in ("mode", "uid", "gid", "mtime_ns")):
             raise ValueError("P26_TREE_METADATA")
         digest = row["sha256"]
         if row["kind"] == "directory":
@@ -93,11 +108,20 @@ def decode(value: str, expected_id: str) -> dict:
                 raise ValueError("P26_TREE_DIRECTORY_DIGEST")
         elif not isinstance(digest, str) or not HEX64.fullmatch(digest):
             raise ValueError("P26_TREE_ENTRY_DIGEST")
+    diagnostics = record.get("p26_diagnostics")
+    if (not isinstance(diagnostics, dict) or diagnostics.get("schema") != 1
+            or diagnostics.get("status") != "UNSIGNED_P26_METADATA_DIAGNOSTICS"
+            or diagnostics.get("generated_local_apk_key_present") is not False
+            or not isinstance(diagnostics.get("apk_installed_packages"), list)
+            or not isinstance(diagnostics.get("apk_scripts_archive"), dict)):
+        raise ValueError("P26_DIAGNOSTICS_SCHEMA")
     input_identity = {
         "schema": 1,
         "source_commit": record["source_commit"],
         "openwrt_commit": record["openwrt_commit"],
+        "openwrt_revision": record["openwrt_revision"],
         "runner_image": record["runner_image"],
+        "build_environment_sha256": record["build_environment_sha256"],
         "compiler_version": record["compiler_version"],
         "squashfs_version": record["squashfs_version"],
         "source_date_epoch": "0",
@@ -130,7 +154,7 @@ def compare(a: dict, b: dict) -> dict:
         elif right is None:
             changed = ["removed"]
         else:
-            changed = [key for key in ("kind", "mode", "uid", "gid", "sha256")
+            changed = [key for key in ("kind", "mode", "uid", "gid", "mtime_ns", "sha256")
                        if left[key] != right[key]]
         tree_diff.append({
             "path": path,
@@ -140,6 +164,20 @@ def compare(a: dict, b: dict) -> dict:
         })
     if tree_diff:
         differences.append("p26_tree_entries")
+    diag_a = a.get("p26_diagnostics")
+    diag_b = b.get("p26_diagnostics")
+    if diag_a != diag_b:
+        differences.append("p26_diagnostics")
+    package_diffs = []
+    if isinstance(diag_a, dict) and isinstance(diag_b, dict):
+        pkgs_a = {row["name"]: row for row in diag_a.get("apk_installed_packages", [])}
+        pkgs_b = {row["name"]: row for row in diag_b.get("apk_installed_packages", [])}
+        for name in sorted(set(pkgs_a) | set(pkgs_b)):
+            if pkgs_a.get(name) != pkgs_b.get(name):
+                package_diffs.append({"package": name, "build_a": pkgs_a.get(name),
+                                      "build_b": pkgs_b.get(name)})
+    scripts_a = (diag_a or {}).get("apk_scripts_archive", {})
+    scripts_b = (diag_b or {}).get("apk_scripts_archive", {})
     return {
         "schema": 1,
         "status": "INDEPENDENT_UNSIGNED_PAIR_REPRODUCIBILITY_PASS" if not differences
@@ -154,6 +192,10 @@ def compare(a: dict, b: dict) -> dict:
         "differing_fields": differences,
         "p26_tree_difference_count": len(tree_diff),
         "p26_tree_differences": tree_diff,
+        "p26_apk_package_difference_count": len(package_diffs),
+        "p26_apk_package_differences": package_diffs,
+        "p26_apk_scripts_archive_build_a": scripts_a,
+        "p26_apk_scripts_archive_build_b": scripts_b,
         "artifact_uploaded": False,
         "signed": False,
         "device_writes": False,

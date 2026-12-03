@@ -20,14 +20,6 @@ jobs:
     # project-specific 60-minute goal is withdrawn; use GitHub's documented
     # six-hour maximum and report measured runtime instead.
     timeout-minutes: 360
-    env:
-      SOURCE_DATE_EPOCH: '0'
-      TZ: UTC
-      LANG: C.UTF-8
-      LC_ALL: C.UTF-8
-      KBUILD_BUILD_TIMESTAMP: 'Thu Jan  1 00:00:00 UTC 1970'
-      KBUILD_BUILD_USER: openwrt
-      KBUILD_BUILD_HOST: reproducible
     outputs:
       receipt_json: ${{ steps.build.outputs.receipt_json }}
     steps:
@@ -36,6 +28,14 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Build immutable dependency environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --pull=false \
+            --file docker/public-rc-build/Dockerfile \
+            --tag air6-public-rc-build:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${{ inputs.build_id }} \
+            .
       - name: Build unsigned P25/P26 from a clean runner
         id: build
         shell: bash
@@ -43,4 +43,28 @@ jobs:
           AIR6_BUILD_ID: ${{ inputs.build_id }}
         run: |
           set -euo pipefail
-          bash scripts/build-public-rc-pair.sh
+          output_dir="$RUNNER_TEMP/air6-public-rc-output"
+          tmp_dir="$RUNNER_TEMP/air6-public-rc-tmp"
+          mkdir -m 0700 "$output_dir"
+          mkdir -m 0700 "$tmp_dir"
+          docker run --rm \
+            --network bridge \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --pids-limit 1024 \
+            --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/workspace,readonly" \
+            --mount "type=bind,src=$output_dir,dst=/output" \
+            --mount "type=bind,src=$tmp_dir,dst=/tmp" \
+            --env HOME=/tmp/home \
+            --env GITHUB_WORKSPACE=/workspace \
+            --env GITHUB_OUTPUT=/output/github-output \
+            --env GITHUB_SHA="$GITHUB_SHA" \
+            --env GITHUB_RUN_ID="$GITHUB_RUN_ID" \
+            --env GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+            --env RUNNER_NAME="$RUNNER_NAME" \
+            --env AIR6_BUILD_ID="$AIR6_BUILD_ID" \
+            air6-public-rc-build:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${AIR6_BUILD_ID} \
+            bash -c 'mkdir -p "$HOME" && exec bash scripts/build-public-rc-pair.sh'
+          test -s "$output_dir/github-output"
+          cat "$output_dir/github-output" >> "$GITHUB_OUTPUT"

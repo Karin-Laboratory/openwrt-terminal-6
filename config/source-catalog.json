@@ -85,6 +85,15 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch",
+      "component": "openwrt-userland",
+      "origin": "modified-gpl-parent-derived",
+      "license": "GPL-2.0-only",
+      "git_blob_sha1": "b1d5e31b7e0108789af1aeb46c209be8c4334193",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "patches/rfc/0001-mediatek-quiesce-workers-before-cleanup.patch",
       "component": "ethernet",
       "origin": "linux-v6.18-derived",
@@ -179,7 +188,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "cafb3f3c249263b46feb8d8db9122890cd6196d6",
+      "git_blob_sha1": "085c26568e852508ba66f0a3a4e5842c5c23cbec",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -234,6 +243,15 @@
       "origin": "research-transformer",
       "license": "GPL-2.0-only",
       "git_blob_sha1": "85fb48c726939319394569ed933131c1fba305ba",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
+      "path": "scripts/setup-public-rc-build-environment.sh",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "ac7f1c53b22c6b5d76907f094f1ad848fc1750e5",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -526,11 +544,29 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "tests/test_public_p26_diagnostics.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "995b9d2db3555a3d4c1be2b49114bfb869b8778a",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "tests/test_public_pair_receipts.py",
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "f7f905e1bac69384de886950964c07866af1cdd8",
+      "git_blob_sha1": "54737788049d6230a476b25e8a1d0f8630159971",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
+      "path": "tests/test_public_rc_build_environment.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "4f4d688dea72e678ccdbe99e53754d54d422de7d",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -863,7 +899,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "64076493822550fee15d0e738a962d0cf2e5d216",
+      "git_blob_sha1": "8e31ff67298952682d1d154869d6ca859f99b650",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -872,7 +908,16 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "1082592513a9a9f4fa3de56941c6ede270704831",
+      "git_blob_sha1": "d88ccbcb72b8d78f2885f56b31003a7b042b6b76",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
+      "path": "tools/build/fingerprint_public_rc_environment.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "4cce360326b79cf81b1ffe92f7ab957fbec84baf",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -904,11 +949,20 @@
       "contains_flashable_payload": false
     },
     {
+      "path": "tools/build/public_p26_diagnostics.py",
+      "component": "openwrt-userland",
+      "origin": "independent-original",
+      "license": "MIT",
+      "git_blob_sha1": "aa2b8ddc61e438b3c3360751b27bb1760c952d96",
+      "rights_review": "pending",
+      "contains_flashable_payload": false
+    },
+    {
       "path": "tools/build/repro_buckets.py",
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "c6816a010d42515b4f0a0b0d75fd095daebf1af8",
+      "git_blob_sha1": "d98229b9ae594a0e1cc15e4f94d9e67b96fd74e4",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },

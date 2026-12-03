@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,10 +38,12 @@ def fake_record(build_id="A", runner="runner-a"):
         "build_id": build_id,
         "source_commit": "c" * 40,
         "openwrt_commit": "d" * 40,
+        "openwrt_revision": "r0-5799d2d",
         "build_input_sha256": "e" * 64,
         "input_sha256": {name: hashlib.sha256(name.encode()).hexdigest()
                           for name in compare_receipts.INPUT_FILES},
-        "runner_image": "ubuntu-24.04:20261201.1",
+        "runner_image": "ubuntu@sha256:fixed;apt-snapshot=20261201T000000Z",
+        "build_environment_sha256": "6" * 64,
         "runner_name": runner,
         "compiler_version": "14.2.0",
         "squashfs_version": "mksquashfs version 4.6.1",
@@ -56,12 +59,20 @@ def fake_record(build_id="A", runner="runner-a"):
         "p26_independent_receipt_sha256": digests["p26_independent_receipt_sha256"],
         "p26_tree_entries": [
             {"path": ".", "kind": "directory", "mode": 0o755,
-             "uid": 0, "gid": 0, "sha256": None},
+             "uid": 0, "gid": 0, "mtime_ns": 0, "sha256": None},
             {"path": "etc", "kind": "directory", "mode": 0o755,
-             "uid": 0, "gid": 0, "sha256": None},
+             "uid": 0, "gid": 0, "mtime_ns": 0, "sha256": None},
             {"path": "etc/example", "kind": "file", "mode": 0o644,
-             "uid": 0, "gid": 0, "sha256": "4" * 64},
+             "uid": 0, "gid": 0, "mtime_ns": 0, "sha256": "4" * 64},
         ],
+        "p26_diagnostics": {
+            "schema": 1,
+            "status": "UNSIGNED_P26_METADATA_DIAGNOSTICS",
+            "generated_local_apk_key_present": False,
+            "apk_installed_packages": [],
+            "apk_scripts_archive": {"present": False, "sha256": None,
+                                     "gzip_mtime": None, "members": []},
+        },
         "signed": False,
         "device_writes": False,
         "public_binary": False,
@@ -75,7 +86,9 @@ def _refresh_build_input(record):
         "schema": 1,
         "source_commit": record["source_commit"],
         "openwrt_commit": record["openwrt_commit"],
+        "openwrt_revision": record["openwrt_revision"],
         "runner_image": record["runner_image"],
+        "build_environment_sha256": record["build_environment_sha256"],
         "compiler_version": record["compiler_version"],
         "squashfs_version": record["squashfs_version"],
         "source_date_epoch": "0",
@@ -128,7 +141,8 @@ class PairReceiptTests(unittest.TestCase):
         a = fake_record("A", "runner-a")
         b = fake_record("B", "runner-b")
         b["input_sha256"]["config/source-catalog.json"] = "9" * 64
-        b["runner_image"] = "ubuntu-24.04:other-image"
+        b["runner_image"] = "ubuntu@sha256:other;apt-snapshot=20261201T000000Z"
+        b["build_environment_sha256"] = "7" * 64
         _refresh_build_input(b)
         result = compare_receipts.compare(a, b)
         self.assertIn("input_sha256", result["differing_fields"])
@@ -187,7 +201,7 @@ class PairReceiptTests(unittest.TestCase):
             tree_path = root / "tree.json"
             tree_path.write_text(json.dumps([
                 {"path": ".", "kind": "directory", "mode": 0o755,
-                 "uid": 0, "gid": 0, "sha256": None}
+                 "uid": 0, "gid": 0, "mtime_ns": 0, "sha256": None}
             ]), encoding="utf-8")
             args = argparse.Namespace(
                 pair_receipt=str(pair_path), p26_tree_manifest=str(tree_path),
@@ -195,12 +209,23 @@ class PairReceiptTests(unittest.TestCase):
                 source_commit=subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 openwrt_commit="d" * 40,
+                openwrt_revision="r0-5799d2d",
                 build_id="A", runner_name="runner-a",
-                runner_image="ubuntu-24.04:20261201.1",
+                runner_image="ubuntu@sha256:fixed;apt-snapshot=20261201T000000Z",
                 compiler_version="14.2.0", squashfs_version="squashfs 4.6.1",
+                p26_diagnostics=str(root / "diagnostics.json"),
                 repo_root=str(ROOT),
             )
-            result = create_receipt.create(args)
+            (root / "diagnostics.json").write_text(json.dumps({
+                "schema": 1,
+                "status": "UNSIGNED_P26_METADATA_DIAGNOSTICS",
+                "generated_local_apk_key_present": False,
+                "apk_installed_packages": [],
+                "apk_scripts_archive": {"present": False, "sha256": None,
+                                         "gzip_mtime": None, "members": []},
+            }), encoding="utf-8")
+            with unittest.mock.patch.dict(os.environ, {"AIR6_BUILD_ENV_SHA256": "6" * 64}):
+                result = create_receipt.create(args)
             self.assertEqual(result["p25_bytes"], create_receipt.P25_BYTES)
             self.assertEqual(result["p26_bytes"], create_receipt.P26_BYTES)
             self.assertEqual(result["p25_sha256"], create_receipt.sha256(p25))
