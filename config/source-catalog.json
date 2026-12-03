@@ -183,7 +183,7 @@
     {
       "component": "openwrt-userland",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "69b93cf3eba105de4f170af2314ecaab5751642c",
+      "git_blob_sha1": "557c3f47c26dc1207940b1e3e8aee4f3d3dd22d8",
       "license": "MIT",
       "origin": "independent-original",
       "path": "scripts/build-public-rc-pair.sh",
@@ -552,7 +552,7 @@
     {
       "component": "openwrt-userland",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "2381f613d04b9eaddb1092bf703215dd138d0b75",
+      "git_blob_sha1": "cc761a4dc1ec59a601ab2d82b9fbd96eeba113aa",
       "license": "MIT",
       "origin": "independent-original",
       "path": "tests/test_public_pair_receipts.py",

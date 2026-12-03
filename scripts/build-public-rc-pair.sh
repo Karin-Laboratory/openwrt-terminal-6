@@ -787,7 +787,10 @@ echo 'LIMIT: no device boot, signing, installable image, private material or rig
 # sourced only from this job's native BusyBox/runtime and verified P26.
 # The QEMU procd smoke Image above remains a distinct artifact.
 sh -n "$GITHUB_WORKSPACE/tools/boot/air6_first_stage.sh"
-python3 -m py_compile "$GITHUB_WORKSPACE/tools/build/build_air6_first_stage.py"
+# The source checkout is mounted read-only in the isolated container. Compile
+# in memory so syntax validation cannot try to create __pycache__ there.
+python3 -c 'import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_text(encoding="utf-8"), str(p), "exec")' \
+  "$GITHUB_WORKSPACE/tools/build/build_air6_first_stage.py"
 python3 "$GITHUB_WORKSPACE/tools/build/build_air6_first_stage.py" \
   --rootfs "$rootfs" \
   --p26 "$work/private-p26/packed/rootfs_a.p26" \

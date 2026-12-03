@@ -109,6 +109,11 @@ class PairReceiptTests(unittest.TestCase):
         self.assertIn("# CONFIG_SIGNED_PACKAGES is not set", config)
         self.assertIn("# CONFIG_SIGN_EACH_PACKAGE is not set", config)
 
+    def test_readonly_workspace_python_syntax_check_does_not_write_bytecode(self):
+        script = (ROOT / "scripts/build-public-rc-pair.sh").read_text()
+        self.assertIn('compile(p.read_text(encoding="utf-8"), str(p), "exec")', script)
+        self.assertNotIn("python3 -m py_compile", script)
+
     def test_build_entry_rejects_private_reference_inputs(self):
         for variable in (
             "SBAT6_P25_BOOT_V2_CONFIG",
