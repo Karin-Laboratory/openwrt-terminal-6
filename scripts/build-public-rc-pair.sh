@@ -85,17 +85,19 @@ export REVISION="$openwrt_revision"
 export SOURCE_DATE_EPOCH=0
 echo "PUBLIC_OPENWRT_EFFECTIVE_REVISION=$REVISION"
 echo "PUBLIC_OPENWRT_EFFECTIVE_SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+python3 tools/build/stage_mt6990_subtarget.py \
+  --tree "$work/openwrt" --report "$work/staging-report.json"
 # This public RC disables all package signing. OpenWrt's default base-files
 # recipe nevertheless embeds an ephemeral random local APK key in unsigned
 # builds. Apply the narrow source patch that omits it unless signed packages
 # are enabled; never substitute a deterministic signing key or private key.
+# Stage MT6990 first because the staging gate intentionally requires an exact
+# clean upstream checkout; the RC patch is a separate, pinned source delta.
 git -C "$work/openwrt" apply --check \
   "$GITHUB_WORKSPACE/patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch"
 git -C "$work/openwrt" apply \
   "$GITHUB_WORKSPACE/patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch"
 echo 'PUBLIC_RC_UNSIGNED_APK_KEY_PATCH_APPLIED'
-python3 tools/build/stage_mt6990_subtarget.py \
-  --tree "$work/openwrt" --report "$work/staging-report.json"
 cat > "$work/openwrt/.config" <<'EOF'
 CONFIG_TARGET_mediatek=y
 CONFIG_TARGET_mediatek_mt6990=y
