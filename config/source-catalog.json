@@ -570,7 +570,7 @@
     {
       "component": "kernel",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "0dcc6ebea7b638282513c5d7e16b85354ec0031b",
+      "git_blob_sha1": "2d59dc2f783a1bdc9f1d19fd3addff0814cee901",
       "license": "MIT",
       "origin": "independent-original",
       "path": "tests/test_publication_gate.py",
@@ -1074,7 +1074,7 @@
     {
       "component": "kernel",
       "contains_flashable_payload": false,
-      "git_blob_sha1": "ef31b4baa6b1b94b8f153c2785121e072a738873",
+      "git_blob_sha1": "301fc3f3413a242f9f1cf5f68af06308980bdb62",
       "license": "MIT",
       "origin": "independent-original",
       "path": "tools/security/check_publication.py",

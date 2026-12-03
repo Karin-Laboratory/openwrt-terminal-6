@@ -49,6 +49,11 @@ class PublicationGateTests(unittest.TestCase):
         gate.scan("notes/b.txt", sample, issues)
         self.assertIn(("notes/b.txt", "internal build directory"), issues)
 
+    def test_nested_root_directory_is_not_a_host_root_path(self):
+        issues = set()
+        gate.scan("setup.sh", b"/tmp/bootstrap/extracted-rootfs/usr/share/cert.crt", issues)
+        self.assertNotIn(("setup.sh", "internal build directory"), issues)
+
     def test_device_mountpoints_do_not_mask_host_storage_paths(self):
         issues = set()
         gate.scan("device.sh", b"mount /dev/root /mnt/" + b"air6/check\n", issues)

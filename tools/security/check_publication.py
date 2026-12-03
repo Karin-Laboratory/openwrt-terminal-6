@@ -41,8 +41,8 @@ RULES = {
         rb"(?<![0-9])(?:192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(?![0-9])"
     ),
     "internal build directory": re.compile(
-        rb"/(?:home|root)/[A-Za-z0-9_.+-]+/|"
-        rb"/mnt/(?!air6/|p43/)[A-Za-z0-9_.+-]+/"
+        rb"(?<![A-Za-z0-9_./+-])/(?:home|root)/[A-Za-z0-9_.+-]+/|"
+        rb"(?<![A-Za-z0-9_./+-])/mnt/(?!air6/|p43/)[A-Za-z0-9_.+-]+/"
     ),
     "embedded boot command line": re.compile(
         rb'CONFIG_CMDLINE\s*=\s*"[^"\n]{15,}"'
