@@ -108,6 +108,7 @@ CONFIG_PACKAGE_uci=y
 CONFIG_PACKAGE_netifd=y
 CONFIG_PACKAGE_dropbear=y
 # CONFIG_SIGNED_PACKAGES is not set
+# CONFIG_SIGN_EACH_PACKAGE is not set
 EOF
 umask 022
 make -C "$work/openwrt" defconfig

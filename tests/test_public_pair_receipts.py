@@ -103,6 +103,12 @@ def _refresh_build_input(record):
 
 
 class PairReceiptTests(unittest.TestCase):
+    def test_public_build_explicitly_disables_both_package_signing_modes(self):
+        script = (ROOT / "scripts/build-public-rc-pair.sh").read_text()
+        config = script.split('cat > "$work/openwrt/.config" <<\'EOF\'\n', 1)[1].split("\nEOF\n", 1)[0]
+        self.assertIn("# CONFIG_SIGNED_PACKAGES is not set", config)
+        self.assertIn("# CONFIG_SIGN_EACH_PACKAGE is not set", config)
+
     def test_build_entry_rejects_private_reference_inputs(self):
         for variable in (
             "SBAT6_P25_BOOT_V2_CONFIG",
