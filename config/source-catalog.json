@@ -1,1096 +1,1093 @@
 {
-  "schema": 1,
-  "policy": "SOURCE_ONLY",
-  "warning": "Git blob SHA-1 is a content identity, not a release signature or independent license clearance.",
   "inputs": [
     {
-      "path": "board/mt6990-air-terminal-6-ethernet-test.dts",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "80a97fda52e315b4c733c4655afeade181f88522",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "independent-original",
+      "path": "board/mt6990-air-terminal-6-ethernet-test.dts",
+      "rights_review": "pending"
     },
     {
-      "path": "board/mt6990-air-terminal-6-sgmii1-experimental.dtso",
       "component": "board-dt",
-      "origin": "research-board-overlay",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "957e2135a68ccd7d835548198d9e47677f866f71",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "research-board-overlay",
+      "path": "board/mt6990-air-terminal-6-sgmii1-experimental.dtso",
+      "rights_review": "pending"
     },
     {
-      "path": "board/mt6990-air-terminal-6.dts",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "541b9b5380882409b2a11741ee0ed06a68e727ad",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "independent-original",
+      "path": "board/mt6990-air-terminal-6.dts",
+      "rights_review": "pending"
     },
     {
-      "path": "examples/fe-recovery/Makefile",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e365ac4843f8ef5ccdd6f315ce0537306c9a2cfd",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "examples/fe-recovery/Makefile",
+      "rights_review": "pending"
     },
     {
-      "path": "examples/fe-recovery/t6_fe_recovery.h",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "797fcf1edf93d1de85e5975fa1ed144ab25776c2",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "examples/fe-recovery/t6_fe_recovery.h",
+      "rights_review": "pending"
     },
     {
-      "path": "examples/fe-recovery/test_fe_recovery.c",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "2c3498365aed83ee232e66705dabce94ab64b7ee",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "examples/fe-recovery/test_fe_recovery.c",
+      "rights_review": "pending"
     },
     {
-      "path": "patches/mt6990/0001-preserve-initial-med-dma.patch",
       "component": "modem-ethernet",
-      "origin": "modified-gpl-parent-derived",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "1e2bd82ed3576982c5a91d04e084a249c31fb103",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "modified-gpl-parent-derived",
+      "path": "patches/mt6990/0001-preserve-initial-med-dma.patch",
+      "rights_review": "pending"
     },
     {
-      "path": "patches/mt6990/0002-air6-avoid-sgmii-top-cycle.patch",
       "component": "ethernet",
-      "origin": "modified-gpl-parent-derived",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "031a2d4837b7166000afcc868d05b8282e9fa5db",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "modified-gpl-parent-derived",
+      "path": "patches/mt6990/0002-air6-avoid-sgmii-top-cycle.patch",
+      "rights_review": "pending"
     },
     {
-      "path": "patches/mt6990/0003-air6-check-sgmii-pll-errors.patch",
       "component": "ethernet",
-      "origin": "modified-gpl-parent-derived",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "717d4e25f95def18c60eaa6880b4fb484ef8a6fc",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
-    },
-    {
-      "path": "patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch",
-      "component": "openwrt-userland",
+      "license": "GPL-2.0-only",
       "origin": "modified-gpl-parent-derived",
-      "license": "GPL-2.0-only",
+      "path": "patches/mt6990/0003-air6-check-sgmii-pll-errors.patch",
+      "rights_review": "pending"
+    },
+    {
+      "component": "openwrt-userland",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "b1d5e31b7e0108789af1aeb46c209be8c4334193",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "modified-gpl-parent-derived",
+      "path": "patches/public-rc/0001-base-files-install-apk-key-only-for-signed-packages.patch",
+      "rights_review": "pending"
     },
     {
-      "path": "patches/rfc/0001-mediatek-quiesce-workers-before-cleanup.patch",
       "component": "ethernet",
-      "origin": "linux-v6.18-derived",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3fc960a3ea7e5580fae46a463d95e619e8a0ecdf",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
-    },
-    {
-      "path": "patches/rfc/0002-mediatek-serialize-reset-requeue.patch",
-      "component": "ethernet",
+      "license": "GPL-2.0-only",
       "origin": "linux-v6.18-derived",
-      "license": "GPL-2.0-only",
+      "path": "patches/rfc/0001-mediatek-quiesce-workers-before-cleanup.patch",
+      "rights_review": "pending"
+    },
+    {
+      "component": "ethernet",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "5514a6868ae03acca08c49a4b92c42da88c4ce5a",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "linux-v6.18-derived",
+      "path": "patches/rfc/0002-mediatek-serialize-reset-requeue.patch",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/air6-diagnostic-init.c",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ff14f983c5d473bf924ac750ca07a4e0925e6373",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/air6-diagnostic-init.c",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/apply-public-rfc-series.sh",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e459ced4912701cbe8498222bd478c83818e87c8",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/apply-public-rfc-series.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-arm64-busybox-smoke.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "67d871005c8f1dd37acf89daf21046488a4c8e25",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-arm64-busybox-smoke.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-arm64-musl-busybox-stage.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "bd745567a37e93ca2b5348fd0bbecb4c0c46bcfd",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-arm64-musl-busybox-stage.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-arm64-musl-libubox-core.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "9bc1addac246bee02a13f29f810eff4c5e1371cc",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-arm64-musl-libubox-core.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-arm64-musl-netifd-linux-object.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f1f3b0e2e31bc31798d2029daf99ef1abd3baa9b",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-arm64-musl-netifd-linux-object.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-arm64-musl-procd-init.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "c3695e3271da6a40d97f4f3076d6cabaa0899324",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-arm64-musl-procd-init.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/build-minimal-arm64-initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "d712e94bc2ac75cc652226bfe0a331c2501c2b6a",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/build-minimal-arm64-initramfs.py",
+      "rights_review": "pending"
     },
     {
+      "component": "openwrt-userland",
+      "contains_flashable_payload": false,
+      "git_blob_sha1": "fc6ef35331afd5199b7b8a292f03db7f4271576e",
+      "license": "MIT",
+      "origin": "independent-original",
       "path": "scripts/build-public-rc-pair.sh",
-      "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
-      "git_blob_sha1": "085c26568e852508ba66f0a3a4e5842c5c23cbec",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/fetch-pinned-openwrt-donor.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "17cc1148c0162f1895fc70a52049f19a78881746",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/fetch-pinned-openwrt-donor.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/manufacture-public-openwrt-p25-from-debian14.sh",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ce812558edaab834836dd26d7190ba56815a180c",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/manufacture-public-openwrt-p25-from-debian14.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/package-arm64-busybox-initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "c031b12dbcea5d2d68adbb675a6af89f941d9599",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/package-arm64-busybox-initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/package-arm64-busybox-rootfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "671921e3e3e572301e47c203563f88caf90ec6cb",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/package-arm64-busybox-rootfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/package-arm64-procd-stage-initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "8b793409f4844fa75b85757e44793aadb1455a06",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/package-arm64-procd-stage-initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/research/sba6d_stage10_clean_patch.py",
       "component": "modem-ethernet",
-      "origin": "research-transformer",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "85fb48c726939319394569ed933131c1fba305ba",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "research-transformer",
+      "path": "scripts/research/sba6d_stage10_clean_patch.py",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/setup-public-rc-build-environment.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "8eb14f07d1c99b4e8543be3510beb85b2ed3af33",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/setup-public-rc-build-environment.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/smoke-arm64-musl-ipc.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "45be45e5e59fe111f971b2306b0db02a3600baee",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/smoke-arm64-musl-ipc.py",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/smoke-arm64-procd-guest.sh",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "dd0c7b71b2e57be7e453c584dc0bfe7a333717e0",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/smoke-arm64-procd-guest.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/stage-native-mt6990-phy-ifrao.sh",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "34d19cc9ff8e5041aff200e755b37c7794f23911",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/stage-native-mt6990-phy-ifrao.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/verify-air6-board-dtc.sh",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "8cbc6bcac5c8defdcdaff30d5c63cca85381dbea",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/verify-air6-board-dtc.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "scripts/verify-disabled-sgmii-dtc.sh",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f885261f7fa941e51c74a0cc0b3ac43fea92724b",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "scripts/verify-disabled-sgmii-dtc.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_ab_fallback_hypotheses.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "43c39c08c8433ad18cc5846f1c4684ead37f3c8c",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_ab_fallback_hypotheses.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_board_source.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "9389f4e45355839956039fa1585819e4d102bfc2",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_board_source.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_compiled_scope.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3cc1c75bf769882c674806709801e20b7276c9c7",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_compiled_scope.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_ethernet_variant.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "d4b6b3abaecb947e3409db2fc2b25809a2a441fb",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_ethernet_variant.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_first_stage_contract.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3f42e987e3e481c0af35fcace6e6ea7ea6a1385d",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_first_stage_contract.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_source_scope.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "0026cad5818731e41f2e38ce6f519aadf560a6fd",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_source_scope.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_air6_userspace_source.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f0ebc9889ae3bcff8a244373f1f8728c22bc7fb4",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_air6_userspace_source.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_audit_p25_reference_v2.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "08f7fd7c49ffae9ddf3ba400b8af2ce69c16abd2",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_audit_p25_reference_v2.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_build_air6_first_stage.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "0c715d8d358e5235cb5f4f4a24f68414c47dd628",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_build_air6_first_stage.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_build_input_integrity.py",
       "component": "signing",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a5591edba8b60ad2a85ef997017e3d65c51b9bae",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_build_input_integrity.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_busybox_initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "d3c2e7aa888391fad065cad9cc4c7ff1100cf861",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_busybox_initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_busybox_rootfs_stage.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "92494caf6a17a48e52eeb636fa34bfb19b72b7b0",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_busybox_rootfs_stage.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_busybox_source_smoke.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "2af11d53d9abe08cd241c646e70a0ba0576f3379",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_busybox_source_smoke.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_classify_p25_dtb_prefix.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e049b524b16be61d4aa61a22062f6d854dad4605",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_classify_p25_dtb_prefix.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_feed_git_objects.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3735e0d39c72b11bb618f837cdea34e75d7e6ef5",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_feed_git_objects.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_feeds_lock.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "7363a6887d6f96db400bb48dd8178d792933a3de",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_feeds_lock.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_make_p25_dtb_table.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a9bbbb12d6cfa82974b2cb21e9b9252ac561731b",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_make_p25_dtb_table.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_minimal_arm64_initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "1610a3046ea922dcb227b1b3085d7984657b96f6",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_minimal_arm64_initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_mt6990_native_subtarget.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "929c49056031886253a19787a80f33c6ff05d4e9",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_mt6990_native_subtarget.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_p26_fakeroot_handoff.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "2fc35b95721cf2f953b5507fa525bb598633e282",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_p26_fakeroot_handoff.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_p26_nested_fakeroot_wrapper.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a65700c86ad953f2961fd357b567e80d6c64b1a6",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_p26_nested_fakeroot_wrapper.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_pack_p25_unsigned_v2.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "68475ecdf07b7c792da8c84af5163f6e11e61caa",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_pack_p25_unsigned_v2.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_pack_p26_rootfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "40e86ddb1fb9cad0cd36f56647727e1e38679cdb",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_pack_p26_rootfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_pair_final_receipt_gate.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ffd7fc800ac9fc08c60ed1e43bdc5e1ba08d36ec",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_pair_final_receipt_gate.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_pinned_donor_source.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "8e7655fba8bb573e64b8ed12d51e23bd34d56acd",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_pinned_donor_source.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_pinned_sgmii_dtc.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "85645c537522a72e07539d82fdcd916bb8638368",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_pinned_sgmii_dtc.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_procd_image_stage.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "b12618f05dc8d4a61ef9d24aa94e77a64b344d41",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_procd_image_stage.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_public_p26_diagnostics.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "995b9d2db3555a3d4c1be2b49114bfb869b8778a",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_public_p26_diagnostics.py",
+      "rights_review": "pending"
     },
     {
+      "component": "openwrt-userland",
+      "contains_flashable_payload": false,
+      "git_blob_sha1": "8a5f2614362420ea574a3c5647c5d510374e08a9",
+      "license": "MIT",
+      "origin": "independent-original",
       "path": "tests/test_public_pair_receipts.py",
-      "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
-      "git_blob_sha1": "54737788049d6230a476b25e8a1d0f8630159971",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_public_rc_build_environment.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "c331ceb998756fb14c74b7e887750b19f55f63fd",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_public_rc_build_environment.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_publication_gate.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "0dcc6ebea7b638282513c5d7e16b85354ec0031b",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_publication_gate.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_publication_history.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "71182832dc5f4ec700523a709e632056dd8c36c6",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_publication_history.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_repro_buckets.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "58ad26d32d7b6bc515d0e5fdb9c7b1652f86605c",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_repro_buckets.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_sba6d_stage10_clean_patch.py",
       "component": "modem-ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "b511dd4f175d4e05ecce2217747c4972dcbf2e03",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_sba6d_stage10_clean_patch.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_sgmii_overlay.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "1eb8a45facd6fa527c9125fdb69061008229d4e2",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_sgmii_overlay.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_slot_observation.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "de9efbda4770ddf42cd062f0279a902a171007ae",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_slot_observation.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_source_catalog.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "293b7c175a4e37f2b54e1b030d09aa5e18e02f36",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_source_catalog.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_stage10_mmio_model.py",
       "component": "modem-ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e8e15d869f3ee822991c94957dc64cac45bb057a",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_stage10_mmio_model.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_unsigned_pair_digest_fd.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "77ffd68fc9ae2a32a7356f1de0855d1d3718edf3",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_unsigned_pair_digest_fd.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_bound_p26.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "bfccb9ac9753a1055d1ac4d961d18b17a7c201ac",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_bound_p26.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_kernel_initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "4743fbef70bb86f83898274f8cc2aa98ff573858",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_kernel_initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_p25_profile_provenance.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "04249436a921f02424e3f34728ba3e0f6b7ce400",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_p25_profile_provenance.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_p26_independent.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f67c40baa8bac68e10806575192ecbbe9aed5431",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_p26_independent.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_p26_optimized.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "057d08efb19e8199a1a83b7bdce5746edfec8d23",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_p26_optimized.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_p26_partition.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a8b7a43a40fd704b828ad96c04151087b11bc76c",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_p26_partition.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_verify_unsigned_pair.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ab8c7bf31978af0aa3f40cc9b05bfbb6d36a89da",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_verify_unsigned_pair.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tests/test_workflow_policy.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "233e57a6c2f0bd205719231cf4e4921920317ada",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tests/test_workflow_policy.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/air6-rescue-qemu-v0.3/n-unit-split-qemu.sh",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "aeb039356e0c1fbf0a36933b9297555474bd6de3",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/air6-rescue-qemu-v0.3/n-unit-split-qemu.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/board/check_air6_compiled_scope.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e14de13e3bc6f68a5539d41087dafa27144cf6f7",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/board/check_air6_compiled_scope.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/board/check_air6_scope.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "2334c420f46415e14212a11c36e53d488d511bb7",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/board/check_air6_scope.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/board/verify_sgmii_overlay.py",
       "component": "board-dt",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3d57b66afd025b211d13c54f2260d4bef032a163",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/board/verify_sgmii_overlay.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/ab_fallback_hypotheses.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "671813ada11159aa32f84956992cea356e37bb9e",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/ab_fallback_hypotheses.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/air6_first_stage.sh",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "7d366a79982c19c7b68ca719eb89341fb2ec9993",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/air6_first_stage.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/audit_p25_reference_v2.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "108d1a60ebda1f3d235fcb2ffa3984a29c0e64f1",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/audit_p25_reference_v2.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/classify_p25_dtb_prefix.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "444f3cb660f3ab2268c7aa6da0dc8db2c39c611e",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/classify_p25_dtb_prefix.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/make_p25_dtb_table.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3055fecde68f3e06f5524467a5da6b3c8c4cc29c",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/make_p25_dtb_table.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/pack_p25_unsigned_v2.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "05fccda1385f6a58996b258372de4136597a21e6",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/pack_p25_unsigned_v2.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/prepare_p44_state.sh",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "fb2e2dffe33af819312ce1de8b984c500488967e",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/prepare_p44_state.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/slot_observation.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "c6393bd5c4b09becdff5a16c0d68dbfb85c0db3f",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/slot_observation.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/verify_bound_p26.sh",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f65b27997344609b069c7985a2f43cc7df4812d9",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/verify_bound_p26.sh",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/verify_build_inputs.py",
       "component": "signing",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "093175bb5cc1f3d959329ea18ec48d41c2635f15",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/verify_build_inputs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/verify_kernel_initramfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "e0f760eb9a81d18eb18620a40ea786aa20bb8032",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/verify_kernel_initramfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/verify_p25_independent.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "cc2d7f69e83b5bad08c07b0fa635f1e8bc191644",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/verify_p25_independent.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/boot/verify_p25_profile_provenance.py",
       "component": "ab-recovery",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "db9877c6ad02aefb89f98c922ab03f38e446a521",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/boot/verify_p25_profile_provenance.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/build_air6_first_stage.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "68989cfe3e4e8c3699461134ed1b8a5937e57194",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/build_air6_first_stage.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/check_air6_userspace_source.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a3225a2d3500b3c581c53d551f4d0dabca4f52bf",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/check_air6_userspace_source.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/compare_public_pair_receipts.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "8e31ff67298952682d1d154869d6ca859f99b650",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/compare_public_pair_receipts.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/create_public_pair_receipt.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "d88ccbcb72b8d78f2885f56b31003a7b042b6b76",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/create_public_pair_receipt.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/fingerprint_public_rc_environment.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "4cce360326b79cf81b1ffe92f7ab957fbec84baf",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/fingerprint_public_rc_environment.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/mt6990-target/mt6990.mk",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "GPL-2.0-only",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "3fbb1e25615e00f2f3ff1fd1586da3d70378e601",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
-    },
-    {
-      "path": "tools/build/mt6990-target/target.mk",
-      "component": "openwrt-userland",
-      "origin": "independent-original",
       "license": "GPL-2.0-only",
+      "origin": "independent-original",
+      "path": "tools/build/mt6990-target/mt6990.mk",
+      "rights_review": "pending"
+    },
+    {
+      "component": "openwrt-userland",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "15bb9ea41e489bf6a88d59853cbcdd5984c6745f",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "GPL-2.0-only",
+      "origin": "independent-original",
+      "path": "tools/build/mt6990-target/target.mk",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/pack_p26_rootfs.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "aef90504ea5cd758bb2969fa3a8dee8e39e8609b",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/pack_p26_rootfs.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/public_p26_diagnostics.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "aa2b8ddc61e438b3c3360751b27bb1760c952d96",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/public_p26_diagnostics.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/repro_buckets.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "d98229b9ae594a0e1cc15e4f94d9e67b96fd74e4",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/repro_buckets.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/stage_mt6990_subtarget.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "b7a647c77b34884b4c04a4f8a08c4b420cb7fc28",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/stage_mt6990_subtarget.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_feed_git_objects.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "6ca8d8f23b82fc7ea9fadf3f92eca66536a4ad19",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_feed_git_objects.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_feeds_lock.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "2ea166f1d870d96c0fb87fc55cc0e7ab981e5119",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_feeds_lock.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_p26_independent.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "354545a4cb36f769a9575a36e127c0b8bb1bd86f",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_p26_independent.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_p26_partition.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ec3e36f4d35b7adfc359a96b631830c703c92fa9",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_p26_partition.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_source_catalog.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "0ecd1dfbc7b37132c632b1ad9043cc1925b7962a",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_source_catalog.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/build/verify_unsigned_pair.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "a3cc109064386016a62feed469db07c55dd29a18",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/build/verify_unsigned_pair.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/check_mediatek_rfc_series.py",
       "component": "ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "af2b6bf3a854561c3acf27e09e114835954bc243",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/check_mediatek_rfc_series.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/modem/test_transport_model.py",
       "component": "modem",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "befc1d18c52840bc291d3393deca559790a123f7",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/modem/test_transport_model.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/modem/transport_model.py",
       "component": "modem",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "00025bfe857cd4cc7b3bbaada3a8c0e78d460253",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/modem/transport_model.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/modem/verify_stage10_provenance.py",
       "component": "modem-ethernet",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "80cec57e94d5d6fddde244329374e20d69778540",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/modem/verify_stage10_provenance.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/qa/test_onboarding_contract.py",
       "component": "openwrt-userland",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "0a05c9b6cbe343e586a6c15f4253ae2c55d12b6e",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/qa/test_onboarding_contract.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/security/check_publication.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "ef31b4baa6b1b94b8f153c2785121e072a738873",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/security/check_publication.py",
+      "rights_review": "pending"
     },
     {
-      "path": "tools/security/check_workflows.py",
       "component": "kernel",
-      "origin": "independent-original",
-      "license": "MIT",
+      "contains_flashable_payload": false,
       "git_blob_sha1": "f814eb12e0da00e03e0479d5d7b33ffb3d337093",
-      "rights_review": "pending",
-      "contains_flashable_payload": false
+      "license": "MIT",
+      "origin": "independent-original",
+      "path": "tools/security/check_workflows.py",
+      "rights_review": "pending"
     }
   ],
   "missing_dependencies": [
@@ -1118,5 +1115,8 @@
       "component": "fallback",
       "reason": "LK retry and rescue not verified."
     }
-  ]
+  ],
+  "policy": "SOURCE_ONLY",
+  "schema": 1,
+  "warning": "Git blob SHA-1 is a content identity, not a release signature or independent license clearance."
 }
