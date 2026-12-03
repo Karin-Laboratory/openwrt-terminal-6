@@ -422,7 +422,7 @@
       "component": "kernel",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "b76f662a19fee98dea9d728eadc46414c37ee733",
+      "git_blob_sha1": "441d2a4545a092bb0dc26d15af55fc10db6d16a3",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -665,7 +665,7 @@
       "component": "kernel",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "c3d4c9f35cf4549a8a97c0a48dbb7eb69a501600",
+      "git_blob_sha1": "36eabf8c607b0bf16b7e9a7a6e14d86536ad7b86",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },

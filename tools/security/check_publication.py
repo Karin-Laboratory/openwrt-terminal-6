@@ -51,6 +51,15 @@ RULES = {
     ),
 }
 
+# Public, generic runtime mountpoints used by the synthetic first-stage tests.
+# These are not developer workspace roots. Keep this allowlist exact: paths
+# such as /mnt/<user>/..., /home/<user>/... and /root/<user>/... remain blocked.
+SAFE_PUBLIC_MOUNTPOINTS = {
+    b"/mnt/air6/",
+    b"/mnt/p43/",
+    b"/mnt/p44/",
+}
+
 def git(*args: str) -> bytes:
     return subprocess.run(
         ["git", *args], cwd=ROOT, check=True,
@@ -68,7 +77,11 @@ def scan(path: str, payload: bytes, findings: set) -> None:
         findings.add((path, "binary content requires manual inspection"))
         return
     for category, pattern in RULES.items():
-        if pattern.search(payload):
+        matches = list(pattern.finditer(payload))
+        if category == "internal build directory":
+            matches = [match for match in matches
+                       if match.group(0) not in SAFE_PUBLIC_MOUNTPOINTS]
+        if matches:
             findings.add((path, category))
 
 def safe_path_label(path_raw: bytes, findings: set) -> str:

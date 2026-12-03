@@ -1,5 +1,15 @@
 # Mainline execution policy: redistributable unsigned p25 + p26 (2026-11-04)
 
+> **Public RC project update (2026-12-03):** the owner has requested a separate
+> manually dispatched workflow whose final output may be an unsigned P25/P26
+> Actions Artifact, but only after independent A/B identity, rights/security,
+> structural and hardware-acceptance gates pass. This request does not convert
+> the existing source-only workflows into image publishers. The dedicated
+> workflow and its explicit policy exception are still being implemented; until
+> they exist and pass their gates, existing no-upload rules remain in force.
+> Progress and current blockers are tracked in
+> [the public RC project audit](PUBLIC-RC-BUILD-PROJECT-20261203.md).
+
 This is the **current maintainer priority** for public mainline work and automated 12-minute development runs. It supersedes previous AP-first / source-only milestone *ordering*, not historical evidence or the separate public installation/release safety policy.
 
 ## Deliverables

@@ -1,5 +1,16 @@
 # Source origin, licenses and evidence boundaries
 
+## Public RC project boundary (2026-12-03)
+
+The requested public unsigned-P25/P26 workflow is a separate conditional
+publication path. It does not treat catalog labels, a same-workspace build, or
+QEMU success as proof of third-party rights or Air6 hardware operation. The
+catalog currently has 75 entries marked `rights_review=pending`; the public
+build must not publish until the exact sources, kernel/feeds/toolchain, board
+inputs and runtime binaries used by that build have documented compatible
+rights. Radio firmware and calibration are separate unresolved inputs. See the
+[project gate audit](PUBLIC-RC-BUILD-PROJECT-20261203.md).
+
 > **Current 2026-11-04 approach:** The [p25/p26 mainline policy](MAINLINE-P25-P26-POLICY.md) welcomes proven backports and independently authored code based on real-device observations. Published backports need a one-line origin/revision/license note. An `independent-original` catalog tag is a claimed source category, **not conclusive evidence of copyright ownership of AI-assisted material**. An inventory entry still pending does not prevent local builds; publication requires rights for the material actually published.
 
 

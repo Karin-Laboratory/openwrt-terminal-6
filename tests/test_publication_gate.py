@@ -49,6 +49,24 @@ class PublicationGateTests(unittest.TestCase):
         gate.scan("notes/b.txt", sample, issues)
         self.assertIn(("notes/b.txt", "internal build directory"), issues)
 
+    def test_generic_public_mountpoints_are_not_private_build_roots(self):
+        for prefix in (b"/mnt/air6/", b"/mnt/p43/", b"/mnt/p44/"):
+            with self.subTest(prefix=prefix):
+                issues = set()
+                gate.scan("tests/mounts.sh", prefix + b"fixture", issues)
+                self.assertNotIn(("tests/mounts.sh", "internal build directory"), issues)
+
+    def test_other_mnt_paths_remain_blocked(self):
+        issues = set()
+        gate.scan("notes/build.txt", b"/mnt/" + b"masataka/private/build", issues)
+        self.assertIn(("notes/build.txt", "internal build directory"), issues)
+
+    def test_mixed_safe_mount_and_private_path_still_blocks(self):
+        issues = set()
+        gate.scan("notes/build.txt",
+                  b"/mnt/p43/rootfs /home/" + b"buildworker/source", issues)
+        self.assertIn(("notes/build.txt", "internal build directory"), issues)
+
     def test_indented_credential_assignments_are_blocked(self):
         # Split synthetic fixture names to avoid embedding credentials in tests.
         cases = (
