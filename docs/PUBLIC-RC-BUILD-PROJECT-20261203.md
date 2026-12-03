@@ -25,13 +25,21 @@ project record.
   this unsigned RC scope).
 - Existing workflow policy check passes and currently rejects build-output
   uploads. Existing public build jobs do not publish P25/P26 artifacts.
-- After a full local history fetch, the history scanner examined 1,561
-  commit/blob records. Its three findings were generic test/runtime mount
-  points (`/mnt/air6`, `/mnt/p43`, `/mnt/p44`), not user home directories,
-  credentials, or device login endpoints. The project branch narrows this
-  false-positive case to those exact public mountpoint strings; the scanner
-  still rejects arbitrary `/home`, `/root`, and `/mnt/<user>` paths. The
-  updated current-tree and full-history scans pass without rewriting history.
+- The original local history scan examined 1,561 commit/blob records and
+  reported only three generic test/runtime mount points (`/mnt/air6`,
+  `/mnt/p43`, `/mnt/p44`). The project branch narrowed that false-positive
+  exception to those exact strings while still rejecting arbitrary developer
+  paths. Local current-tree and reachable-ref checks passed.
+- PR #241's first hosted source-check run exposed a scope mismatch: the
+  checkout used `fetch-depth: 0`, so `git rev-list --all` traversed other
+  fetched pull-request refs as well as the PR merge commit. The scanner then
+  reported six historic RFC1918/device-endpoint findings in files absent from
+  the candidate's ancestry. The log identifies the categories and paths, but
+  does not establish whether each old occurrence is sensitive; no values are
+  repeated here. Rewriting or suppressing those unrelated histories would be
+  inappropriate for this PR. The CI gate is being changed to scan the checked
+  out merge commit and its ancestors; `--all-refs` remains available for an
+  explicit broader audit and can still report those other-ref findings.
 
 ## Relevant open work
 
@@ -67,7 +75,8 @@ PASS from a PR head with a different main commit and call it a mainline build.
 - **Hardware/security:** public Air6 boot, both Ethernet ports, all Wi-Fi
   bands, DHCP/bridging isolation, root key-only SSH, first-boot host-key
   generation, and persistence have not passed the requested acceptance tests.
-- **History:** the current scanner only covers locally reachable Git history;
+- **History:** the PR scanner covers the checked-out merge commit and its
+  ancestors; `--all-refs` covers locally fetched refs when intentionally run.
   it does not inspect PR/Issue text, Actions logs, forks, unreachable objects,
   or rights. Those remain separate review items.
 
@@ -97,9 +106,10 @@ reuse required compilation to fit a time budget.
 
 ## Work started on this branch
 
-- Reclassified the three historical-publication findings as exact generic
-  mountpoint false positives and added regression tests while retaining
-  detection of arbitrary developer/workspace paths.
+- Narrowed the PR history gate to the checked-out candidate's ancestry after
+  hosted CI showed that all fetched PR refs polluted a candidate-specific
+  result. Added a separate `--all-refs` mode and a synthetic regression test;
+  historical private-endpoint findings remain reportable in that broader mode.
 - Kept the existing publication scanner enabled and did not rewrite Git
   history.
 - Next implementation order: reconcile the #216 producer with the current

@@ -2,10 +2,12 @@
 # SPDX-License-Identifier: MIT
 """Conservative read-only scanner for source-publication candidates.
 
---history inspects every file path of every reachable commit on locally
-available Git refs. It does NOT inspect unreachable/deleted Git objects,
-remote PR/Issue conversations, Actions logs, external archives or licenses.
-Results contain only category and escaped path, never matched secret bytes.
+--history inspects the checked-out commit and its ancestors (the PR merge
+commit in GitHub Actions). --all-refs broadens that to all locally available
+Git refs for an explicit repository-wide audit. Neither mode inspects
+unreachable Git objects, remote PR/Issue conversations, Actions logs, external
+archives or licenses. Results contain only category and escaped path, never
+matched secret bytes.
 """
 from pathlib import Path, PurePosixPath
 import argparse
@@ -109,45 +111,52 @@ def scan_tracked_path(path: str, label: str, payload: bytes, findings: set) -> N
     findings.update((label, category) for _, category in local)
 
 
-def history_findings(findings: set) -> int:
+def history_findings(findings: set, all_refs: bool = False) -> int:
     """Scan path/blob PAIRS, not only blob IDs: same blob may have risky alias."""
     if git("rev-parse", "--is-shallow-repository").strip() != b"false":
         raise ValueError("shallow clone: cannot certify reachable history")
-    # Ref names are public metadata but are not commit/tree/blob contents.
-    # Scan them without echoing the names: a name itself may contain a token.
     # Git replace refs can change what rev-list/cat-file appear to traverse.
-    # rev-list --all walks commits, not standalone blobs/trees targeted by
-    # lightweight tags or annotated tags. Such objects bypass blob scanning.
-    # Reject those refs rather than claiming a complete reachable audit.
-    # Enumerate names first: dereferencing object types can itself fail when
-    # a replace ref creates a cycle. Reject replace refs before that lookup.
+    # Reject them before object traversal in both modes. For the default PR
+    # gate, scope is HEAD ancestry so unrelated branch/PR refs cannot inject
+    # unrelated historical findings into this candidate's result.
     refs = [ref for ref in git("for-each-ref", "--format=%(refname)", "refs").splitlines() if ref]
     ref_set = set(refs)
     if len(refs) != len(ref_set):
         raise ValueError("duplicate Git ref metadata")
-    for ref in refs:
-        if not ref.startswith(b"refs/") or ref.startswith(b"refs/replace/"):
-            raise ValueError("unsupported or replace ref: history cannot be certified")
-        opaque_path = "@ref/" + hashlib.sha256(ref).hexdigest()[:12]
-        scan(opaque_path, ref, findings)
-    # Fail closed if refs change between name enumeration and type inspection.
-    seen = set()
-    for row in git("for-each-ref",
-                   "--format=%(refname)%00%(objecttype)%00%(*objecttype)",
-                   "refs").splitlines():
-        parts = row.split(b"\x00")
-        if len(parts) != 3:
-            raise ValueError("malformed Git ref metadata")
-        ref, obj_type, peeled_type = parts
-        if ref not in ref_set or ref in seen:
+    if any(ref.startswith(b"refs/replace/") for ref in refs):
+        raise ValueError("replace ref: history cannot be certified")
+    if all_refs:
+        # Ref names are public metadata but are not commit/tree/blob contents.
+        # Inspect them without echoing the names: a ref itself may contain a token.
+        # Lightweight tags and annotated tags can point outside commit history,
+        # so the repository-wide mode also verifies and scans those objects.
+        for ref in refs:
+            if not ref.startswith(b"refs/"):
+                raise ValueError("unsupported ref: history cannot be certified")
+            opaque_path = "@ref/" + hashlib.sha256(ref).hexdigest()[:12]
+            scan(opaque_path, ref, findings)
+        seen = set()
+        for row in git("for-each-ref",
+                       "--format=%(refname)%00%(objecttype)%00%(*objecttype)",
+                       "refs").splitlines():
+            parts = row.split(b"\x00")
+            if len(parts) != 3:
+                raise ValueError("malformed Git ref metadata")
+            ref, obj_type, peeled_type = parts
+            if ref not in ref_set or ref in seen:
+                raise ValueError("Git refs changed during audit")
+            seen.add(ref)
+            if not (obj_type == b"commit" or
+                    (obj_type == b"tag" and peeled_type == b"commit")):
+                raise ValueError("non-commit Git ref: history cannot be certified")
+        if seen != ref_set:
             raise ValueError("Git refs changed during audit")
-        seen.add(ref)
-        if not (obj_type == b"commit" or
-                (obj_type == b"tag" and peeled_type == b"commit")):
-            raise ValueError("non-commit Git ref: history cannot be certified")
-    if seen != ref_set:
-        raise ValueError("Git refs changed during audit")
-    commits = [c for c in git("rev-list", "--all").splitlines() if c]
+        commits = [c for c in git("rev-list", "--all").splitlines() if c]
+    else:
+        head_type = git("cat-file", "-t", "HEAD").strip()
+        if head_type != b"commit":
+            raise ValueError("HEAD is not a commit")
+        commits = [c for c in git("rev-list", "HEAD").splitlines() if c]
     if len(commits) > MAX_COMMITS:
         raise ValueError("commit safety limit exceeded; manual audit needed")
     pairs = set()
@@ -184,7 +193,8 @@ def history_findings(findings: set) -> int:
     # Annotated tag objects may be pointed to by ANY Git ref namespace,
     # not just refs/tags (e.g. a custom ref retained after tag deletion).
     # Their messages are public reachable metadata outside commit trees.
-    for row in git("for-each-ref", "--format=%(objectname) %(objecttype)", "refs").splitlines():
+    for row in (git("for-each-ref", "--format=%(objectname) %(objecttype)", "refs").splitlines()
+                if all_refs else []):
         ref_sha, sep, ref_type = row.partition(b" ")
         if not sep:
             raise ValueError("malformed tag reference")
@@ -212,10 +222,14 @@ def current_findings(findings: set) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--history", action="store_true")
+    parser.add_argument("--all-refs", action="store_true",
+                        help="with --history, scan all local refs instead of HEAD ancestry")
     args = parser.parse_args()
+    if args.all_refs and not args.history:
+        parser.error("--all-refs requires --history")
     findings = set()
     try:
-        scanned = history_findings(findings) if args.history else current_findings(findings)
+        scanned = history_findings(findings, all_refs=args.all_refs) if args.history else current_findings(findings)
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print(f"BLOCKED: unable to complete Git audit ({type(exc).__name__})", file=sys.stderr)
         return 2
