@@ -77,8 +77,8 @@ PASS from a PR head with a different main commit and call it a mainline build.
   generation, and persistence have not passed the requested acceptance tests.
 - **History:** the PR scanner covers the checked-out merge commit and its
   ancestors; `--all-refs` covers locally fetched refs when intentionally run.
-  it does not inspect PR/Issue text, Actions logs, forks, unreachable objects,
-  or rights. Those remain separate review items.
+  Neither mode inspects PR/Issue text, Actions logs, forks, unreachable
+  objects, or rights. Those remain separate review items.
 
 ## Build and artifact architecture
 
