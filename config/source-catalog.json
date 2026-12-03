@@ -251,7 +251,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "ac7f1c53b22c6b5d76907f094f1ad848fc1750e5",
+      "git_blob_sha1": "8eb14f07d1c99b4e8543be3510beb85b2ed3af33",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },
@@ -566,7 +566,7 @@
       "component": "openwrt-userland",
       "origin": "independent-original",
       "license": "MIT",
-      "git_blob_sha1": "4f4d688dea72e678ccdbe99e53754d54d422de7d",
+      "git_blob_sha1": "c331ceb998756fb14c74b7e887750b19f55f63fd",
       "rights_review": "pending",
       "contains_flashable_payload": false
     },

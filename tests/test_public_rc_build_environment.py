@@ -29,6 +29,8 @@ class PublicRcBuildEnvironmentTests(unittest.TestCase):
         lock = json.loads((ROOT / "config/public-rc-build-environment.json").read_text())
         self.assertEqual(lock["apt_snapshot"], "20261201T000000Z")
         self.assertRegex(lock["oci_base_image"], r"@sha256:[0-9a-f]{64}$")
+        self.assertRegex(lock["bootstrap_ca"]["deb_sha256"], r"^[0-9a-f]{64}$")
+        self.assertRegex(lock["bootstrap_ca"]["root_certificate_sha256"], r"^[0-9a-f]{64}$")
         self.assertEqual(set(lock["inrelease_sha256"]),
                          {"noble", "noble-security", "noble-updates"})
 
