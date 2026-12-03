@@ -18,6 +18,14 @@ For a human-readable explanation of the full preparation sequence, including **w
 
 **Automated contributors / 12-minute runs:** read [the current mainline execution policy](docs/MAINLINE-P25-P26-POLICY.md) first. This supersedes older AP-first task ordering; signing and public flashable releases remain separate.
 
+**Public RC build project (started 2026-12-03):** the owner has requested a
+separate, manually dispatched public workflow for unsigned P25/P26 Artifacts,
+with independent builds and hardware/licensing gates. This is a project target,
+not an available RC or permission to download/flash firmware today. See the
+[current project audit and gate status](docs/PUBLIC-RC-BUILD-PROJECT-20261203.md).
+The current main branch still does not provide that workflow or a hardware-
+validated Air6 P25/P26 pair.
+
 **Publication boundary:** public PRs contain shareable source only; public CI may compile images ephemerally but must not upload generated binaries to artifacts, caches, Releases or registries. Include one origin/revision/license line for each backport; the full pending inventory does not stop development. Modifying Wi-Fi/cellular operation can affect Japanese radio certification, carrier agreements and warranty; verify permissible use before RF transmission.
 
 ## Demonstrated development milestones

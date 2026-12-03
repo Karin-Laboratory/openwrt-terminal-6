@@ -1,5 +1,18 @@
 # Publication and firmware distribution are separate milestones
 
+## Owner-requested public unsigned RC Artifact path (2026-12-03)
+
+The owner has requested a manually dispatched public workflow that produces
+unsigned P25/P26 Actions Artifacts after all declared gates pass. This is a
+conditional policy change under implementation, not a claim that the current
+main branch can publish a valid RC. Existing workflows remain no-upload and
+the static policy checker remains active. No Artifact may be uploaded before
+the independent A/B comparison and final clean rebuild have verified byte
+identity. The new path must also fail closed on unresolved distribution
+rights, missing firmware inputs, incomplete hardware/security acceptance or
+any structural/image mismatch. Current gate results are recorded in the
+[public RC project audit](PUBLIC-RC-BUILD-PROJECT-20261203.md).
+
 > **Current 2026-11-04 distinction:** [Unsigned p25/p26 development](MAINLINE-P25-P26-POLICY.md) may proceed locally and in ephemeral CI. These are **distribution/device-release conditions**, not an authorization gate for writing or testing code. Public PRs require rights for the source disclosed; generated binaries must not be published by routine public CI through artifacts, caches, Releases or registries. Before any later binary distribution, provide corresponding source and notices required by the actual component licenses, whether signed or unsigned.
 
 
