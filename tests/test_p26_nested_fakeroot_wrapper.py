@@ -1,7 +1,7 @@
 """Host regression tests for the native p26 nested-fakeroot wrapper.
 
-Extract the actual embedded script from the workflow rather than testing a copy.
-No OpenWrt build, privileged operations, or firmware inputs are required.
+Extract the actual wrapper from the public pair build script rather than testing
+a copy. No OpenWrt build, privileged operation, or firmware input is required.
 """
 import os
 from pathlib import Path
@@ -9,14 +9,14 @@ import subprocess
 import tempfile
 import unittest
 
-WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/mt6990-native-subtarget.yml"
-START = "          cat > \"$host_fakeroot\" <<'FAKEROOT_WRAPPER'\n"
-END = "          FAKEROOT_WRAPPER\n"
+BUILD_SCRIPT = Path(__file__).resolve().parents[1] / "scripts/build-public-rc-pair.sh"
+START = "cat > \"$host_fakeroot\" <<'FAKEROOT_WRAPPER'\n"
+END = "FAKEROOT_WRAPPER\n"
 
 
 class NestedFakerootWrapperTests(unittest.TestCase):
     def setUp(self):
-        source = WORKFLOW.read_text()
+        source = BUILD_SCRIPT.read_text()
         self.assertEqual(source.count(START), 1)
         script = source.split(START, 1)[1].split(END, 1)[0]
         self.temp = tempfile.TemporaryDirectory()

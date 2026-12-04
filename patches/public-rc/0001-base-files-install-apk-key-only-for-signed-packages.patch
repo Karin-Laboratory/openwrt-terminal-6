@@ -1,0 +1,22 @@
+Subject: [PATCH] base-files: omit local apk key for unsigned package builds
+
+The OpenWrt build creates a per-build local APK key pair even when package
+signing is disabled. Installing the generated public key into the target
+rootfs makes otherwise equivalent unsigned builds differ. It also advertises
+a trust key that cannot validate any package in this unsigned build. Only
+install the local key when signed package verification is configured.
+
+--- a/package/base-files/Makefile
++++ b/package/base-files/Makefile
+@@ -125,8 +125,10 @@ Build/Compile = $(Build/Compile/Default)
+ ifneq ($(CONFIG_USE_APK),)
++ifdef CONFIG_SIGNED_PACKAGES
+ ifndef CONFIG_BUILDBOT
+   define Package/base-files/install-key
+ 	mkdir -p $(1)/etc/apk/keys
+ 	$(CP) $(BUILD_KEY_APK_PUB) $(1)/etc/apk/keys/
+   endef
+ endif
++endif
+ else
+ ifdef CONFIG_SIGNED_PACKAGES

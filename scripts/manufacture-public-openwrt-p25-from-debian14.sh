@@ -64,6 +64,35 @@ blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
 if blob != "d84143d75d185c5f90b0296b92bf0fb2fcbb2867":
     raise SystemExit("PUBLIC_PAIR_BLOCKED_DEBIAN_SCRIPT_BLOB_CHANGED")
 src = raw.decode("utf-8")
+clone_block = '''if ! git clone -q --depth 1 --branch "v$VERSION" \\
+  https://github.com/gregkh/linux.git "$WORKDIR"; then
+  rm -rf -- "$WORKDIR"
+  git clone -q --depth 1 --branch "v$VERSION" \\
+    https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git "$WORKDIR"
+fi
+'''
+retry_clone_block = '''clone_linux_source() {
+  local url="$1" origin="$2" attempt
+  for attempt in 1 2 3 4 5; do
+    rm -rf -- "$WORKDIR"
+    echo "PUBLIC_LINUX_SOURCE_CLONE_ATTEMPT origin=$origin attempt=$attempt"
+    if git clone -q --depth 1 --branch "v$VERSION" "$url" "$WORKDIR"; then
+      return 0
+    fi
+    rm -rf -- "$WORKDIR"
+    if (( attempt < 5 )); then sleep $((attempt * 15)); fi
+  done
+  return 1
+}
+if ! clone_linux_source https://github.com/gregkh/linux.git github && \\
+   ! clone_linux_source https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git kernel.org; then
+  echo 'PUBLIC_PAIR_BLOCKED_LINUX_SOURCE_CLONE' >&2
+  exit 1
+fi
+'''
+if src.count(clone_block) != 1:
+    raise SystemExit("PUBLIC_PAIR_BLOCKED_LINUX_CLONE_ANCHOR")
+src = src.replace(clone_block, retry_clone_block)
 needle = 'if [[ -n "' + chr(36) + '{INITRAMFS_ARCHIVE:-}" ]]; then\n'
 if src.count(needle) != 1:
     raise SystemExit("PUBLIC_PAIR_BLOCKED_KERNEL_SCRIPT_ANCHOR")

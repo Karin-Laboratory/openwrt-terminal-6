@@ -49,6 +49,19 @@ class PublicationGateTests(unittest.TestCase):
         gate.scan("notes/b.txt", sample, issues)
         self.assertIn(("notes/b.txt", "internal build directory"), issues)
 
+    def test_nested_root_directory_is_not_a_host_root_path(self):
+        issues = set()
+        gate.scan("setup.sh", b"/tmp/bootstrap/extracted-rootfs/usr/share/cert.crt", issues)
+        self.assertNotIn(("setup.sh", "internal build directory"), issues)
+
+    def test_device_mountpoints_do_not_mask_host_storage_paths(self):
+        issues = set()
+        gate.scan("device.sh", b"mount /dev/root /mnt/" + b"air6/check\n", issues)
+        self.assertNotIn(("device.sh", "internal build directory"), issues)
+        host_path = b"archive at /mnt/" + b"research/private/source\n"
+        gate.scan("host.sh", host_path, issues)
+        self.assertIn(("host.sh", "internal build directory"), issues)
+
     def test_indented_credential_assignments_are_blocked(self):
         # Split synthetic fixture names to avoid embedding credentials in tests.
         cases = (
